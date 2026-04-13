@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LapTop — School laptop, max value</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,700;1,800&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ──────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --ink:#0D1117; --ink2:#1C2733;
+  --cream:#F5F1E8; --light:#EEE9DF; --warm:#EDE7D9;
+  --teal:#0A8A78; --teal2:#076B5E; --teal-l:#DFF2EE;
+  --muted:#0D1117; --border:#DDD7CC; --white:#FFFFFF;
+  --green:#22C55E; --green-l:#F0FDF4; --green-d:#15803D;
+  --amber:#C97B2A; --amber-l:#FDF3E7;
+  --red:#DC2626; --red-l:#FEF2F2;
+  --blue-l:#EFF6FF; --blue:#1D4ED8;
+  --purple-l:#F5F3FF; --purple:#7C3AED;
+}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;overflow-x:hidden;}
+
+/* ── PAGES ───────────────────────────────────── */
+.page{display:none;min-height:100vh;background:var(--cream);}
+.page.active{display:block;}
+
+/* ── NAV ─────────────────────────────────────── */
+nav{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 56px;height:64px;
+  background:rgba(245,241,232,.95);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:800;color:var(--ink);text-decoration:none;cursor:pointer;letter-spacing:-.3px;}
+.nav-dot{width:10px;height:10px;border-radius:50%;background:var(--teal);flex-shrink:0;animation:pulseDot 2.4s ease infinite;}
+@keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(10,138,120,.5);}50%{box-shadow:0 0 0 8px rgba(10,138,120,0);}}
+.nav-right{display:flex;align-items:center;gap:16px;}
+.nav-steps{display:flex;align-items:center;gap:0;}
+.step-dot{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;border:2px solid var(--border);color:var(--muted);background:var(--white);transition:all .25s;}
+.step-dot.done{background:var(--teal);border-color:var(--teal);color:#fff;}
+.step-dot.active{background:var(--teal);border-color:var(--teal);color:#fff;}
+.step-line{width:24px;height:2px;border-radius:1px;}
+.step-line.done{background:var(--teal);}
+.step-line.todo{background:var(--border);}
+.nav-btn{background:var(--ink);color:var(--cream);padding:10px 22px;border-radius:8px;font-size:13.5px;font-weight:700;border:none;cursor:pointer;transition:all .2s;}
+.nav-btn:hover{background:var(--teal);}
+.nav-btn:disabled{opacity:.45;cursor:not-allowed;}
+.nav-restart{background:var(--white);border:1.5px solid var(--border);color:var(--ink);padding:8px 16px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;}
+.nav-restart:hover{color:var(--teal);border-color:var(--teal);}
+
+/* ════════════════════════════════════════
+   PAGE 1 — HERO
+════════════════════════════════════════ */
+.hero{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:calc(100vh - 64px);
+  overflow:hidden;
+}
+
+/* LEFT */
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:70px 52px 70px 80px;
+  position:relative;z-index:1;
+}
+.hero-h1{
+  font-size:clamp(44px,5vw,68px);
+  font-weight:900;
+  line-height:1.05;
+  letter-spacing:-2px;
+  color:var(--ink);
+  margin-bottom:28px;
+}
+.hero-h1 .teal-line{
+  display:block;
+  color:var(--teal);
+  font-style:italic;
+}
+.trust-block{
+  display:flex;
+  gap:0;
+  margin-bottom:36px;
+  max-width:440px;
+}
+.trust-bar{
+  width:3px;
+  min-height:100%;
+  background:var(--teal);
+  border-radius:2px;
+  flex-shrink:0;
+  margin-right:18px;
+}
+.trust-text{
+  font-size:15.5px;
+  color:var(--muted);
+  line-height:1.65;
+}
+.trust-text strong{color:var(--ink);}
+.hero-cta{
+  display:inline-flex;align-items:center;gap:9px;
+  background:var(--ink);color:var(--cream);
+  padding:14px 30px;border-radius:10px;
+  font-size:14px;font-weight:700;border:none;cursor:pointer;
+  box-shadow:0 4px 20px rgba(13,17,23,.18);
+  transition:all .22s;margin-bottom:40px;
+  width:fit-content;
+}
+.hero-cta:hover{background:var(--teal);transform:translateY(-2px);box-shadow:0 10px 28px rgba(10,138,120,.35);}
+.overpay-block{
+  font-size:16px;
+  color:var(--muted);
+  line-height:1.7;
+  max-width:440px;
+}
+.overpay-block strong{color:var(--ink);}
+
+/* RIGHT — photo */
+.hero-right{
+  position:relative;
+  overflow:hidden;
+}
+.hero-photo{
+  position:absolute;inset:0;
+  background:linear-gradient(160deg,#1a2a38 0%,#0d1e2c 50%,#0a1520 100%);
+}
+.hero-photo img{
+  width:100%;height:100%;
+  object-fit:cover;display:block;
+  mix-blend-mode:luminosity;
+  opacity:.7;
+}
+.photo-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right,rgba(245,241,232,.08) 0%,transparent 18%);
+  pointer-events:none;
+}
+/* Floating cards */
+.fc{
+  position:absolute;z-index:5;
+  border-radius:14px;
+  padding:14px 18px;
+  box-shadow:0 10px 36px rgba(0,0,0,.22);
+}
+.fc-white{background:var(--white);border:1px solid var(--border);}
+.fc-dark{background:#0D1117;}
+.fc-teal{background:var(--teal);}
+.fc-label{font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:5px;}
+.fc-white .fc-label{color:var(--muted);}
+.fc-dark .fc-label{color:rgba(245,241,232,.45);}
+.fc-val{font-size:22px;font-weight:800;line-height:1;}
+.fc-white .fc-val{color:var(--teal);}
+.fc-sub{font-size:11px;margin-top:3px;}
+.fc-white .fc-sub{color:var(--muted);}
+.fc-compat-row{display:flex;align-items:center;gap:7px;margin-bottom:4px;}
+.fc-compat-row .dot{width:7px;height:7px;border-radius:50%;background:var(--green);}
+.fc-compat-row span{font-size:12px;font-weight:600;color:var(--white);}
+.fc-dark .fc-sub{font-size:11.5px;font-weight:600;color:rgba(245,241,232,.75);}
+.fc-min{font-size:26px;font-weight:800;color:#fff;line-height:1;}
+.fc-min-sub{font-size:11px;color:#fff;margin-top:3px;}
+/* positions */
+.fc-a{top:14%;left:8%;animation:floatB 9s ease-in-out infinite;}
+.fc-b{top:11%;right:4%;animation:floatA 11s ease-in-out 1s infinite;}
+.fc-c{bottom:14%;right:6%;animation:floatB 8s ease-in-out .5s infinite;}
+@keyframes floatA{0%,100%{transform:translateY(0);}50%{transform:translateY(-13px);}}
+@keyframes floatB{0%,100%{transform:translateY(0);}50%{transform:translateY(-9px);}}
+
+/* ════════════════════════════════════════
+   PAGE 2 — STEP 1: WORKLOADS
+════════════════════════════════════════ */
+.step-page{
+  min-height:calc(100vh - 64px);
+  background:var(--cream);
+  display:flex;align-items:flex-start;justify-content:center;
+  padding:48px 24px 80px;
+}
+.step-card{
+  background:var(--white);
+  border-radius:24px;
+  border:1px solid var(--border);
+  padding:40px 48px;
+  width:100%;max-width:760px;
+  box-shadow:0 8px 40px rgba(13,17,23,.07);
+}
+/* Eyebrow */
+.step-eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--teal-l);color:var(--teal2);
+  font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:4px 12px;border-radius:100px;border:1px solid rgba(10,138,120,.25);
+  margin-bottom:18px;
+}
+.step-eyebrow::before{content:'';width:5px;height:5px;background:var(--teal);border-radius:50%;flex-shrink:0;}
+.step-card h2{font-size:26px;font-weight:800;color:var(--ink);margin-bottom:6px;letter-spacing:-.3px;}
+.step-card .sub{font-size:14px;color:var(--muted);margin-bottom:20px;}
+
+/* ── MAJOR FAST PATH (Hick's Law) ──────────────────────── */
+.fp-section{background:var(--teal-l);border:1.5px solid rgba(10,138,120,.25);border-radius:14px;padding:16px 20px;margin-bottom:28px;}
+.fp-heading{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.fp-sub{font-size:12px;color:var(--ink);margin-bottom:12px;line-height:1.5;}
+.fp-grid{display:flex;flex-wrap:wrap;gap:7px;}
+.fp-btn{display:flex;align-items:center;gap:6px;padding:8px 14px;min-height:38px;border-radius:10px;border:1.5px solid rgba(10,138,120,.3);background:var(--white);font-size:12px;font-weight:600;color:var(--ink);cursor:pointer;transition:all .18s;}
+.fp-btn:hover{border-color:var(--teal);background:var(--teal-l);color:var(--teal2);}
+.fp-btn.active{border-color:var(--teal);background:var(--teal);color:#fff;}
+.fp-ico{font-size:15px;}
+.fp-reset{display:none;align-items:center;gap:5px;padding:7px 13px;min-height:34px;border-radius:10px;border:1.5px solid var(--red);background:var(--red-l);font-size:11px;font-weight:600;color:var(--red);cursor:pointer;transition:all .18s;margin-top:10px;}
+.fp-reset:hover{background:var(--red);color:#fff;}
+.fp-reset.show{display:flex;}
+
+/* ── OS INCOMPATIBILITY BANNER ──────────────────────────── */
+.os-warn-banner{display:none;background:#FEF2F2;border:1.5px solid #FECACA;border-radius:12px;padding:14px 18px;margin-bottom:16px;gap:12px;align-items:flex-start;}
+.os-warn-banner.show{display:flex;}
+.os-warn-icon{font-size:18px;flex-shrink:0;}
+.os-warn-body{}
+.os-warn-title{font-size:13px;font-weight:700;color:#991B1B;margin-bottom:3px;}
+.os-warn-text{font-size:12px;color:#7F1D1D;line-height:1.55;}
+
+/* ── PILL EMPTY STATE ────────────────────────────────────── */
+.pill-empty{display:none;text-align:center;padding:32px 20px;background:var(--white);border:1.5px solid var(--border);border-radius:14px;margin-top:8px;}
+.pill-empty.show{display:block;}
+.pill-empty-title{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:6px;}
+.pill-empty-sub{font-size:12px;color:#555;line-height:1.6;}
+
+/* Group headers — centered with lines */
+.wl-group{margin-bottom:32px;}
+.wl-group-header{
+  display:flex;align-items:center;gap:10px;
+  margin-bottom:16px;
+}
+.wl-group-header::before,
+.wl-group-header::after{content:'';flex:1;height:1px;background:var(--border);}
+.wl-group-title{
+  display:flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:600;color:var(--ink);
+  white-space:nowrap;
+}
+
+/* Workload cards — image style */
+.wl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.wcard{
+  position:relative;
+  background:var(--white);
+  border:1.5px solid var(--border);
+  border-radius:14px;
+  padding:16px 16px 14px;
+  cursor:pointer;transition:all .15s;
+}
+.wcard:hover{border-color:var(--teal);background:#fafff e;}
+.wcard.sel{border-color:var(--teal);background:var(--teal-l);}
+/* Radio button top-right */
+.wck{
+  position:absolute;top:12px;right:12px;
+  width:18px;height:18px;border-radius:50%;
+  border:2px solid var(--border);
+  background:var(--white);
+  transition:all .15s;flex-shrink:0;
+}
+.wcard.sel .wck{background:var(--teal);border-color:var(--teal);}
+.wcard.sel .wck::after{content:'';display:block;width:6px;height:6px;border-radius:50%;background:#fff;margin:4px auto;}
+/* Icon */
+.wico{font-size:20px;margin-bottom:8px;display:block;}
+.wlbl{font-size:13px;font-weight:700;color:var(--ink);line-height:1.25;margin-bottom:3px;padding-right:22px;}
+.wdsc{font-size:11.5px;color:var(--muted);line-height:1.4;}
+
+/* Nav buttons */
+.nav-btns{display:flex;gap:10px;margin-top:8px;}
+.btn-back-outline{
+  padding:11px 20px;border-radius:10px;
+  border:1.5px solid var(--border);background:var(--white);
+  cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);
+  transition:all .15s;
+}
+.btn-back-outline:hover{border-color:var(--ink);color:var(--ink);}
+.btn-next-teal{
+  flex:1;padding:13px;border-radius:10px;border:none;
+  background:var(--teal);color:#fff;cursor:pointer;
+  font-size:14px;font-weight:700;transition:all .2s;
+  box-shadow:0 4px 14px rgba(10,138,120,.3);
+}
+.btn-next-teal:hover{background:var(--teal2);}
+.btn-next-teal:disabled{opacity:.4;cursor:not-allowed;background:var(--border);color:var(--muted);box-shadow:none;}
+.btn-next-dark{
+  flex:1;padding:13px;border-radius:10px;border:none;
+  background:var(--ink);color:#fff;cursor:pointer;
+  font-size:14px;font-weight:700;transition:all .2s;
+  box-shadow:0 4px 14px rgba(13,17,23,.15);
+}
+.btn-next-dark:hover{background:var(--teal);}
+
+/* ════════════════════════════════════════
+   PAGE 3 — STEP 2: BUDGET & SCREEN
+════════════════════════════════════════ */
+.filter-card{
+  background:var(--white);border-radius:24px;
+  border:1px solid var(--border);
+  padding:40px 48px;
+  width:100%;max-width:760px;
+  box-shadow:0 8px 40px rgba(13,17,23,.07);
+}
+.filter-card h2{font-size:30px;font-weight:800;color:var(--ink);margin-bottom:28px;letter-spacing:-.5px;}
+.section-heading{font-size:16px;font-weight:700;color:var(--ink);margin-bottom:14px;}
+.preset-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;}
+.preset{
+  padding:8px 18px;border-radius:20px;
+  background:var(--white);border:1.5px solid var(--border);
+  font-size:13.5px;font-weight:600;color:var(--ink);
+  cursor:pointer;transition:all .15s;
+}
+.preset:hover{border-color:var(--teal);color:var(--teal2);}
+.preset.sel{background:var(--teal-l);border-color:var(--teal);color:var(--ink);}
+/* Screen size cards */
+.size-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:36px;}
+.size-card{
+  border-radius:14px;padding:20px 12px 16px;
+  text-align:center;border:1.5px solid var(--border);
+  background:var(--white);cursor:pointer;transition:all .18s;
+}
+.size-card:hover{border-color:var(--teal);}
+.size-card.sel{background:var(--teal-l);border-color:var(--teal);border-width:2px;}
+.s-ico{font-size:22px;margin-bottom:10px;display:block;}
+.s-title{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.size-card.sel .s-title{color:var(--teal2);}
+.s-sub{font-size:11px;color:var(--muted);}
+/* Find My Laptop button — teal */
+.btn-find{
+  flex:1;padding:13px;border-radius:10px;border:none;
+  background:var(--teal);color:#fff;cursor:pointer;
+  font-size:14px;font-weight:700;
+  box-shadow:0 4px 14px rgba(10,138,120,.3);
+  transition:all .2s;
+}
+.btn-find:hover{background:var(--teal2);}
+
+/* ════════════════════════════════════════
+   PAGE 4 — YOUR MATCHES
+════════════════════════════════════════ */
+.results-page{min-height:calc(100vh - 64px);padding:28px 56px 80px;background:var(--cream);}
+#recGrid{transition:opacity .18s;}
+.results-header-row{display:flex;align-items:baseline;gap:10px;margin-bottom:3px;}
+.res-title{font-size:26px;font-weight:800;color:var(--ink);letter-spacing:-.5px;}
+.res-count{font-size:13px;color:var(--ink);font-weight:600;}
+.res-sub{font-size:13px;color:var(--ink);margin-bottom:20px;}
+/* Workload filter bar */
+.workload-bar{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:13px 18px;margin-bottom:20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.wl-filter-label{font-size:10px;font-weight:700;color:var(--teal2);letter-spacing:1px;text-transform:uppercase;white-space:nowrap;}
+.wl-filter-div{width:1px;height:18px;background:var(--border);flex-shrink:0;}
+.rpill-group{display:flex;gap:6px;flex-wrap:wrap;}
+.rpill{display:flex;align-items:center;gap:6px;padding:8px 14px;min-height:36px;border-radius:100px;border:1.5px solid var(--border);cursor:pointer;font-size:12px;color:var(--ink);font-weight:600;background:var(--cream);user-select:none;white-space:nowrap;transition:all .15s;}
+.rpill.on{border-color:var(--teal);background:var(--teal-l);color:var(--teal2);}
+.rdot{width:6px;height:6px;border-radius:50%;border:1.5px solid currentColor;flex-shrink:0;}
+.rpill.on .rdot{background:var(--teal);border-color:var(--teal);}
+/* Sort row */
+.p4-sort-row{display:flex;align-items:center;gap:8px;margin-bottom:18px;}
+.sort-lbl{font-size:11px;color:var(--ink);font-weight:600;}
+.sbtn{font-size:12px;padding:8px 16px;min-height:36px;border-radius:100px;border:1.5px solid var(--border);background:var(--white);color:var(--ink);cursor:pointer;font-weight:600;transition:all .15s;}
+.sbtn.on{border-color:var(--ink);background:var(--ink);color:var(--cream);}
+/* Card grid */
+.rec-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;}
+.rec-card{background:var(--white);border:1.5px solid var(--border);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:all .2s, opacity .18s, transform .18s;}
+.rec-card.sorting{opacity:0;transform:translateY(6px);}
+.rec-card.hidden{display:none;}
+.compat-warn{display:none;margin:0 14px 12px;padding:8px 11px;border-radius:8px;background:#FEF9EC;border:1.5px solid #F5C842;gap:8px;align-items:flex-start;}
+.compat-warn.show{display:flex;}
+.warn-icon{font-size:13px;flex-shrink:0;margin-top:1px;}
+.warn-text{font-size:10px;font-weight:600;color:#92400E;line-height:1.5;}
+.rec-card:hover{box-shadow:0 4px 20px rgba(13,17,23,.1);transform:translateY(-2px);}
+.rec-card.best{border-color:var(--teal);border-width:2px;}
+/* Card top */
+.rc-top{padding:14px 14px 10px;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+.rc-title-block{flex:1;min-width:0;}
+.rc-brand{font-size:9px;font-weight:700;color:var(--ink);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;}
+.rc-name{font-size:13px;font-weight:700;color:var(--ink);line-height:1.25;margin-bottom:2px;}
+.rc-tagline{font-size:10px;color:var(--ink);line-height:1.4;}
+.best-badge{background:var(--teal-l);color:var(--teal2);font-size:9px;font-weight:700;letter-spacing:.5px;padding:3px 8px;border-radius:100px;border:1px solid var(--teal);white-space:nowrap;flex-shrink:0;}
+/* Hero row: value score + price + battery */
+.rc-hero-row{padding:0 14px 10px;display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--light);}
+.value-score{font-size:42px;font-weight:800;color:var(--ink);line-height:1;letter-spacing:-2px;}
+.value-score::after{content:'Value score';display:block;font-size:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal2);margin-top:4px;}
+.rc-hero-right{flex:1;min-width:0;}
+.rc-price{font-size:17px;font-weight:700;color:var(--ink);display:flex;align-items:baseline;gap:4px;margin-bottom:6px;}
+.rc-price-note{font-size:10px;font-weight:600;color:var(--ink);}
+.batt-row{display:flex;align-items:center;gap:7px;}
+.batt-lbl{font-size:10px;font-weight:600;color:var(--ink);width:42px;flex-shrink:0;}
+.batt-track{flex:1;height:5px;background:var(--light);border-radius:3px;overflow:hidden;}
+.batt-fill{height:100%;border-radius:3px;background:var(--teal);}
+.batt-val{font-size:10px;font-weight:600;color:var(--ink);width:26px;text-align:right;flex-shrink:0;}
+/* Spec chips */
+.rc-specs-row{padding:9px 14px 12px;display:flex;gap:5px;flex-wrap:wrap;}
+.rsc{background:var(--white);border:1.5px solid var(--border);border-radius:5px;padding:3px 7px;font-size:9px;color:var(--ink);line-height:1.4;}
+.rsc b{color:var(--ink);font-weight:700;}
+/* Card footer */
+.rc-footer{border-top:1px solid var(--light);padding:10px 14px;margin-top:auto;}
+.btn-rc{width:100%;text-align:center;padding:9px 0;border-radius:8px;background:var(--ink);font-size:12px;font-weight:600;color:var(--cream);cursor:pointer;border:none;transition:all .2s;}
+.btn-rc:hover{background:var(--teal2);}
+.rec-card.best .btn-rc{background:var(--teal);}
+.rec-card.best .btn-rc:hover{background:var(--teal2);}
+
+/* ════════════════════════════════════════
+   PAGES 5, 6 & 7 — WHERE TO BUY
+════════════════════════════════════════ */
+.mkt-page{min-height:calc(100vh - 64px);padding:36px 24px 80px;display:flex;justify-content:center;}
+.mkt-inner{width:100%;max-width:820px;}
+.mkt-back{display:inline-flex;align-items:center;gap:6px;background:var(--white);border:1.5px solid var(--border);border-radius:8px;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:20px;padding:8px 16px;transition:all .2s;}
+.mkt-back:hover{color:var(--teal);border-color:var(--teal);}
+
+/* Redesigned hero — cream with teal accent strip */
+.mkt-hero{
+  position:relative;overflow:hidden;
+  background:var(--white);border:1.5px solid var(--border);
+  border-radius:20px;padding:0;margin-bottom:20px;
+}
+.mkt-hero-strip{
+  height:5px;width:100%;
+  background:linear-gradient(90deg, var(--teal) 0%, #0fd4bc 60%, rgba(10,138,120,.15) 100%);
+}
+.mkt-hero-body{padding:22px 28px 24px;}
+.mkt-hero-brand{font-size:10px;font-weight:700;color:var(--teal2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.mkt-hero-name{font-weight:800;font-size:22px;color:var(--ink);margin-bottom:12px;letter-spacing:-.3px;}
+.mkt-specs-row{display:flex;flex-wrap:wrap;gap:7px;}
+.mkt-chip{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:5px 11px;font-family:'SFMono-Regular',Consolas,monospace;font-size:11px;color:var(--ink);font-weight:500;}
+
+.cond-tabs{display:flex;border-radius:14px;overflow:hidden;border:1.5px solid var(--border);margin-bottom:8px;}
+.cond-tab{flex:1;padding:13px 10px;border:none;cursor:pointer;background:var(--white);font-size:12px;font-weight:700;color:var(--ink);transition:all .15s;display:flex;align-items:center;justify-content:center;gap:6px;border-right:1.5px solid var(--border);}
+.cond-tab:last-child{border-right:none;}
+.cond-tab:hover.new-tab{background:var(--green-l);color:var(--green-d);}
+.cond-tab:hover.ref-tab{background:#FFF7ED;color:#C2410C;}
+.cond-tab:hover.used-tab{background:#F0F9FF;color:#0369A1;}
+.cond-tab.active.new-tab{background:var(--green-l);color:var(--green-d);border-color:#BBF7D0;}
+.cond-tab.active.ref-tab{background:#FFF7ED;color:#C2410C;border-color:#FED7AA;}
+.cond-tab.active.used-tab{background:#F0F9FF;color:#0369A1;border-color:#BAE6FD;}
+.cond-note{font-size:12px;color:var(--ink);margin-bottom:18px;padding:10px 14px;background:var(--light);border-radius:8px;}
+.listing-card{display:flex;align-items:center;gap:16px;background:var(--white);border-radius:14px;border:1.5px solid var(--border);padding:16px 20px;margin-bottom:10px;cursor:pointer;transition:all .2s;text-decoration:none;color:inherit;}
+.listing-card:hover{border-color:var(--teal);box-shadow:0 4px 20px rgba(10,138,120,.14);transform:translateY(-1px);}
+.listing-left{display:flex;align-items:center;gap:14px;flex:1;min-width:0;}
+.store-initial{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;background:var(--teal);color:#fff;flex-shrink:0;letter-spacing:-.5px;}
+.store-name-row{display:flex;align-items:center;gap:8px;margin-bottom:3px;}
+.store-name{font-weight:700;font-size:13px;color:var(--ink);}
+.auth-badge{font-size:9px;font-weight:700;padding:2px 7px;border-radius:5px;background:var(--teal-l);color:var(--teal2);border:1px solid rgba(10,138,120,.2);letter-spacing:.04em;}
+.store-meta{font-size:11px;color:#4B5563;}
+.stars{color:#F59E0B;}
+.listing-right{text-align:right;flex-shrink:0;min-width:80px;}
+.listing-price{font-weight:700;font-size:21px;color:var(--ink);}
+.listing-cond{font-size:9.5px;font-weight:700;padding:3px 8px;border-radius:5px;display:inline-block;margin-top:3px;letter-spacing:.03em;}
+.cond-new{background:var(--green-l);color:var(--green-d);}
+.cond-ref{background:#FFF7ED;color:#C2410C;}
+.cond-used{background:#F0F9FF;color:#0369A1;}
+.listing-arrow{font-size:18px;color:var(--teal);flex-shrink:0;}
+.mkt-disclaimer{font-size:11px;color:var(--ink);margin-top:20px;padding:12px 16px;background:var(--light);border-radius:8px;line-height:1.6;}
+
+/* ── RESPONSIVE ──────────────────────────────── */
+@media(max-width:900px){
+  nav{padding:0 20px;}
+  /* Page 1: hide photo on tablet/phone */
+  .hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .hero-left{padding:60px 24px 56px;}
+  .hero-h1{font-size:40px;}
+  .step-card,.filter-card{padding:28px 24px;}
+  .wl-grid{grid-template-columns:1fr 1fr;}
+  .size-grid{grid-template-columns:1fr 1fr;}
+  .results-page{padding:24px 20px 60px;}
+  .rec-grid{grid-template-columns:repeat(2,1fr);}
+  .mkt-page{padding:24px 16px 60px;}
+}
+@media(max-width:480px){
+  .hero-h1{font-size:34px;letter-spacing:-1px;}
+  .hero-left{padding:44px 20px 48px;}
+  .wl-grid{grid-template-columns:1fr;}
+  .size-grid{grid-template-columns:1fr 1fr;}
+  .rec-grid{grid-template-columns:1fr;}
+  .listing-left{gap:10px;}
+  .listing-price{font-size:17px;}
+  nav{padding:0 14px;}
+  .nav-btn{padding:8px 14px;font-size:12px;}
+  .results-page{padding:20px 16px 60px;}
+}
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════
+     PAGE 1 — HERO
+════════════════════════════════════════ -->
+<div id="page1" class="page active">
+  <nav>
+    <div class="nav-logo" onclick="showPage(1)">
+      <span class="nav-dot"></span>LapTop
+    </div>
+    <div class="nav-right">
+      <button class="nav-btn" onclick="showPage(2)">Find My LapTop →</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <!-- LEFT COPY -->
+    <div class="hero-left">
+      <h1 class="hero-h1">
+        School laptop<br>
+        <span class="teal-line">max value</span>
+      </h1>
+
+      <div class="trust-block">
+        <div class="trust-bar"></div>
+        <p class="trust-text">
+          <strong>New doesn't mean best.</strong> LapTop shows what you need to spend, not what schools say you to have.
+        </p>
+      </div>
+
+      <button class="hero-cta" onclick="showPage(2)">Find My LapTop</button>
+
+      <p class="overpay-block">
+        Most buyers overpay by <strong>20–40%</strong>. Find the right computer for your workload at the price it should be.
+      </p>
+    </div>
+
+    <!-- RIGHT PHOTO -->
+    <div class="hero-right">
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=900&auto=format&fit=crop&q=80&sat=-60&bri=-20" alt="Laptop on desk"/>
+      </div>
+      <div class="photo-overlay"></div>
+
+      <!-- Card A — Program Match (white) -->
+      <div class="fc fc-white fc-a">
+        <div class="fc-label">Program Match</div>
+        <div class="fc-val">Engineering</div>
+        <div class="fc-sub">Windows · 32GB · RTX</div>
+      </div>
+
+      <!-- Card B — Compatible (dark) -->
+      <div class="fc fc-dark fc-b">
+        <div class="fc-label" style="color:#fff;font-size:9.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:5px;">Compatible</div>
+        <div class="fc-compat-row">
+          <span style="font-size:11.5px;font-weight:600;color:#fff;">✓ ExamSoft · Windows · Webcam</span>
+        </div>
+      </div>
+
+      <!-- Card C — 2 min (teal) -->
+      <div class="fc fc-teal fc-c">
+        <div class="fc-min">2 min</div>
+        <div class="fc-min-sub">to your match</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 2 — STEP 1: WORKLOADS
+════════════════════════════════════════ -->
+<div id="page2" class="page">
+  <nav>
+    <div class="nav-logo" onclick="showPage(1)"><span class="nav-dot"></span>LapTop</div>
+    <div class="nav-right">
+      <div class="nav-steps">
+        <div class="step-dot active" id="sd1">1</div>
+        <div class="step-line todo" id="sl1"></div>
+        <div class="step-dot todo" id="sd2">2</div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="step-page">
+    <div class="step-card">
+      <div class="step-eyebrow">Step 1 of 2</div>
+      <h2>Select your workloads!</h2>
+      <p class="sub">Click all workloads which apply.</p>
+
+      <!-- ── MAJOR FAST PATH (reduces Hick's Law burden) ── -->
+      <div class="fp-section">
+        <div class="fp-heading">What are you studying?</div>
+        <div class="fp-sub">Select your program and we'll pre-fill the most relevant workloads. You can still adjust them below.</div>
+        <div class="fp-grid">
+          <button class="fp-btn" onclick="applyMajor('engineering',this)"><span class="fp-ico">⚙️</span>Engineering</button>
+          <button class="fp-btn" onclick="applyMajor('nursing',this)"><span class="fp-ico">🩺</span>Nursing / Health</button>
+          <button class="fp-btn" onclick="applyMajor('business',this)"><span class="fp-ico">💼</span>Business</button>
+          <button class="fp-btn" onclick="applyMajor('cs',this)"><span class="fp-ico">💻</span>CS / Dev</button>
+          <button class="fp-btn" onclick="applyMajor('design',this)"><span class="fp-ico">🎨</span>Art / Design</button>
+          <button class="fp-btn" onclick="applyMajor('architecture',this)"><span class="fp-ico">🏛️</span>Architecture</button>
+          <button class="fp-btn" onclick="applyMajor('humanities',this)"><span class="fp-ico">📚</span>Humanities</button>
+          <button class="fp-btn" onclick="applyMajor('general',this)"><span class="fp-ico">🌐</span>General / Other</button>
+        </div>
+        <button class="fp-reset" id="fpReset" onclick="resetMajor()">✕ Clear selection — pick workloads manually</button>
+      </div>
+
+      <!-- Everyday use -->
+      <div class="wl-group">
+        <div class="wl-group-header">
+          <div class="wl-group-title">⭐ Everyday use</div>
+        </div>
+        <div class="wl-grid">
+          <div class="wcard" data-id="daily" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">🌐</div>
+            <div class="wlbl">Daily browsing &amp; social</div>
+            <div class="wdsc">Web, email, social media, shopping, maps</div>
+          </div>
+          <div class="wcard" data-id="stream" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">📺</div>
+            <div class="wlbl">Streaming &amp; video calls</div>
+            <div class="wdsc">Netflix, Disney+, Plex, Zoom, Google Meet</div>
+          </div>
+          <div class="wcard" data-id="writing" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">✍️</div>
+            <div class="wlbl">Writing &amp; study</div>
+            <div class="wdsc">Google Docs, Word, Notion, PDFs</div>
+          </div>
+          <div class="wcard" data-id="casual2d" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">🎲</div>
+            <div class="wlbl">Casual 2D games</div>
+            <div class="wdsc">Browser games, Stardew Valley, Minecraft</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Office & business -->
+      <div class="wl-group">
+        <div class="wl-group-header">
+          <div class="wl-group-title">💼 Office &amp; business</div>
+        </div>
+        <div class="wl-grid">
+          <div class="wcard" data-id="office" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">📊</div>
+            <div class="wlbl">Office productivity</div>
+            <div class="wdsc">Word, Excel, PowerPoint, Outlook</div>
+          </div>
+          <div class="wcard" data-id="finance" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">💹</div>
+            <div class="wlbl">Finance &amp; accounting</div>
+            <div class="wdsc">Excel macros, Power BI, Bloomberg, SAP</div>
+          </div>
+          <div class="wcard" data-id="research" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">🔬</div>
+            <div class="wlbl">Research &amp; analytics</div>
+            <div class="wdsc">SPSS, R, Python notebooks, Tableau</div>
+          </div>
+          <div class="wcard" data-id="remote" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">🔗</div>
+            <div class="wlbl">Remote work &amp; VPN</div>
+            <div class="wdsc">Citrix, VPN, remote desktop, VDI</div>
+          </div>
+          <div class="wcard" data-id="erp" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">🏢</div>
+            <div class="wlbl">ERP &amp; business systems</div>
+            <div class="wdsc">SAP, Oracle, Dynamics, NetSuite</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Creative & media -->
+      <div class="wl-group">
+        <div class="wl-group-header">
+          <div class="wl-group-title">🎨 Creative &amp; media</div>
+        </div>
+        <div class="wl-grid">
+          <div class="wcard" data-id="design" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">🖼️</div>
+            <div class="wlbl">Photo, design &amp; UI/UX</div>
+            <div class="wdsc">Lightroom, Photoshop, Figma, XD</div>
+          </div>
+          <div class="wcard" data-id="video" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">🎞️</div>
+            <div class="wlbl">Video editing (HD/4K)</div>
+            <div class="wdsc">Premiere Pro, DaVinci Resolve, Final Cut</div>
+          </div>
+          <div class="wcard" data-id="music" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">🎵</div>
+            <div class="wlbl">Music production</div>
+            <div class="wdsc">Ableton, Logic Pro, FL Studio, Pro Tools</div>
+          </div>
+          <div class="wcard" data-id="content" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">🎬</div>
+            <div class="wlbl">Content creation</div>
+            <div class="wdsc">OBS, Audacity, YouTube 4K, podcast</div>
+          </div>
+          <div class="wcard" data-id="render3d" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">🌀</div>
+            <div class="wlbl">VFX &amp; 3D rendering</div>
+            <div class="wdsc">Blender, After Effects, Cinema 4D</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Development & data -->
+      <div class="wl-group">
+        <div class="wl-group-header">
+          <div class="wl-group-title">💻 Development &amp; data</div>
+        </div>
+        <div class="wl-grid">
+          <div class="wcard" data-id="webdev" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">🌍</div>
+            <div class="wlbl">Web development</div>
+            <div class="wdsc">VS Code, Node.js, React, Docker</div>
+          </div>
+          <div class="wcard" data-id="datasci" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">📈</div>
+            <div class="wlbl">Data science</div>
+            <div class="wdsc">Jupyter, Pandas, Spark, SQL, Tableau</div>
+          </div>
+          <div class="wcard" data-id="cyber" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">🔒</div>
+            <div class="wlbl">Cybersecurity / PenTest</div>
+            <div class="wdsc">Kali Linux, Burp Suite, Wireshark</div>
+          </div>
+          <div class="wcard" data-id="ml" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">🤖</div>
+            <div class="wlbl">Machine learning / AI</div>
+            <div class="wdsc">PyTorch, TensorFlow, CUDA, LLM</div>
+          </div>
+          <div class="wcard" data-id="gamedev" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">🕹️</div>
+            <div class="wlbl">Game development</div>
+            <div class="wdsc">Unity 6, Unreal Engine 5, C++</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Engineering & science -->
+      <div class="wl-group">
+        <div class="wl-group-header">
+          <div class="wl-group-title">🔧 Engineering &amp; science</div>
+        </div>
+        <div class="wl-grid">
+          <div class="wcard" data-id="cad" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">📐</div>
+            <div class="wlbl">3D CAD / Modeling</div>
+            <div class="wdsc">SolidWorks, AutoCAD, Fusion 360</div>
+          </div>
+          <div class="wcard" data-id="arch" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">🏛️</div>
+            <div class="wlbl">Architecture &amp; BIM</div>
+            <div class="wdsc">Revit, SketchUp, Rhino 3D, Lumion</div>
+          </div>
+          <div class="wcard" data-id="science" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">🧪</div>
+            <div class="wlbl">Scientific simulation</div>
+            <div class="wdsc">MATLAB, Ansys, GROMACS, CFD/FEA</div>
+          </div>
+          <div class="wcard" data-id="gis" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">🗺️</div>
+            <div class="wlbl">GIS &amp; mapping</div>
+            <div class="wdsc">ArcGIS, QGIS, Google Earth Engine</div>
+          </div>
+          <div class="wcard" data-id="electrical" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">⚡</div>
+            <div class="wlbl">Electrical / EDA</div>
+            <div class="wdsc">Altium, KiCad, SPICE, Cadence</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gaming -->
+      <div class="wl-group" style="margin-bottom:0">
+        <div class="wl-group-header">
+          <div class="wl-group-title">🎮 Gaming</div>
+        </div>
+        <div class="wl-grid">
+          <div class="wcard" data-id="casual" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">🎯</div>
+            <div class="wlbl">Casual &amp; indie games</div>
+            <div class="wdsc">Stardew Valley, Hades, Minecraft, Sims</div>
+          </div>
+          <div class="wcard" data-id="esports" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">🏅</div>
+            <div class="wlbl">Esports (CS2, Valorant)</div>
+            <div class="wdsc">Competitive FPS, 144–360Hz, low latency</div>
+          </div>
+          <div class="wcard" data-id="gaming" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">🏆</div>
+            <div class="wlbl">AAA Gaming (1080p)</div>
+            <div class="wdsc">Cyberpunk 2077, GTA VI, Elden Ring</div>
+          </div>
+          <div class="wcard" data-id="vr" onclick="toggleWL(this)">
+            <div class="wck"></div>
+            <div class="wico">🥽</div>
+            <div class="wlbl">VR gaming</div>
+            <div class="wdsc">Meta Quest PC, SteamVR, PCVR</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-btns" style="margin-top:32px;">
+        <button class="btn-back-outline" onclick="showPage(1)">← Back</button>
+        <button class="btn-next-teal" id="continueBtn" onclick="goToStep2()" disabled>Select at least one workload</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 3 — STEP 2: BUDGET & SCREEN
+════════════════════════════════════════ -->
+<div id="page3" class="page">
+  <nav>
+    <div class="nav-logo" onclick="showPage(1)"><span class="nav-dot"></span>LapTop</div>
+    <div class="nav-right">
+      <div class="nav-steps">
+        <div class="step-dot done">1</div>
+        <div class="step-line done"></div>
+        <div class="step-dot active">2</div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="step-page">
+    <div class="filter-card">
+      <div class="step-eyebrow">Step 2 of 2</div>
+      <h2>Filter?</h2>
+
+      <div class="section-heading">Budget range</div>
+      <div class="preset-row" id="budgetPresets">
+        <div class="preset sel" onclick="selectPreset(this,'budget')">No limit</div>
+        <div class="preset" onclick="selectPreset(this,'budget')">Under $600</div>
+        <div class="preset" onclick="selectPreset(this,'budget')">$600–$1k</div>
+        <div class="preset" onclick="selectPreset(this,'budget')">$1k–$1.5k</div>
+        <div class="preset" onclick="selectPreset(this,'budget')">$1.5k–$2.5k</div>
+        <div class="preset" onclick="selectPreset(this,'budget')">$2.5k+</div>
+      </div>
+
+      <div class="section-heading">Screen size</div>
+      <div class="size-grid" id="sizeCards">
+        <div class="size-card" onclick="selectSize(this)">
+          <span class="s-ico">📐</span>
+          <div class="s-title">Any Size</div>
+          <div class="s-sub">All sizes</div>
+        </div>
+        <div class="size-card" onclick="selectSize(this)">
+          <span class="s-ico">💼</span>
+          <div class="s-title">Compact</div>
+          <div class="s-sub">≤14″ — ultraportable</div>
+        </div>
+        <div class="size-card sel" onclick="selectSize(this)">
+          <span class="s-ico">⚖️</span>
+          <div class="s-title">Standard</div>
+          <div class="s-sub">15–16″ — best balance</div>
+        </div>
+        <div class="size-card" onclick="selectSize(this)">
+          <span class="s-ico">🖥️</span>
+          <div class="s-title">Desktop</div>
+          <div class="s-sub">Stays at desk</div>
+        </div>
+      </div>
+
+      <div class="nav-btns">
+        <button class="btn-back-outline" onclick="showPage(2)">← Back</button>
+        <button class="btn-find" onclick="showResults()">Find My Laptop →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 4 — YOUR MATCHES
+════════════════════════════════════════ -->
+<div id="page4" class="page">
+  <nav>
+    <div class="nav-logo" onclick="showPage(1)"><span class="nav-dot"></span>LapTop</div>
+    <div class="nav-right">
+      <button class="nav-restart" onclick="showPage(3)">← Edit preferences</button>
+    </div>
+  </nav>
+
+  <div class="results-page">
+    <div class="results-header-row">
+      <div class="res-title">Your recommendations</div>
+      <div class="res-count">6 laptops matched</div>
+    </div>
+    <div class="res-sub" id="resSub">Based on your selected workloads · budget: $1k–$1.5k · any screen size</div>
+
+    <!-- OS incompatibility banner (shown when Win-only workloads filter out Macs) -->
+    <div class="os-warn-banner" id="osWarnBanner">
+      <span class="os-warn-icon">🚫</span>
+      <div class="os-warn-body">
+        <div class="os-warn-title">macOS excluded from your results</div>
+        <div class="os-warn-text" id="osWarnText">Your selected workloads require Windows-only software. MacBooks have been removed from your results. This is one of the most common reasons students end up with an incompatible laptop.</div>
+      </div>
+    </div>
+
+    <!-- Workload filter pills -->
+    <div class="workload-bar">
+      <span class="wl-filter-label">Workloads</span>
+      <div class="wl-filter-div"></div>
+      <div class="rpill-group" id="wlPills">
+        <div class="rpill on" onclick="pickPill(this)"><div class="rdot"></div>All workloads</div>
+        <div class="rpill" onclick="pickPill(this)"><div class="rdot"></div>Web development</div>
+        <div class="rpill" onclick="pickPill(this)"><div class="rdot"></div>Video editing</div>
+        <div class="rpill" onclick="pickPill(this)"><div class="rdot"></div>Daily browsing</div>
+        <div class="rpill" onclick="pickPill(this)"><div class="rdot"></div>Data science</div>
+      </div>
+    </div>
+
+    <!-- Sort row -->
+    <div class="p4-sort-row">
+      <span class="sort-lbl">Sort by</span>
+      <button class="sbtn on" onclick="pickSort(this)">Best match</button>
+      <button class="sbtn" onclick="pickSort(this)">Price: low–high</button>
+      <button class="sbtn" onclick="pickSort(this)">Price: high–low</button>
+      <button class="sbtn" onclick="pickSort(this)">Battery life</button>
+      <button class="sbtn" onclick="pickSort(this)">Value</button>
+    </div>
+
+    <!-- 3-column card grid -->
+    <div class="rec-grid" id="recGrid">
+      <!-- cards rendered dynamically by JS -->
+    </div><!-- /rec-grid -->
+
+    <!-- Shown when a filter pill hides all cards -->
+    <div class="pill-empty" id="pillEmpty">
+      <div class="pill-empty-title" id="pillEmptyTitle">No results for this filter</div>
+      <div class="pill-empty-sub" id="pillEmptySub">None of your matched laptops were flagged as a strong fit for this specific workload within your budget. Try selecting "All workloads" to see all your matches, or go back and widen your budget range.</div>
+    </div>
+
+    <div style="margin-top:24px;">
+      <button class="btn-back-outline" onclick="showPage(3)">← Adjust Preferences</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 5 — WHERE TO BUY (Brand New)
+════════════════════════════════════════ -->
+<div id="page5" class="page">
+  <nav>
+    <div class="nav-logo" onclick="showPage(1)"><span class="nav-dot"></span>LapTop</div>
+    <div class="nav-right">
+      <button class="nav-restart" onclick="showPage(4)">← Results</button>
+    </div>
+  </nav>
+
+  <div class="mkt-page">
+    <div class="mkt-inner">
+      <button class="mkt-back" onclick="showPage(4)">← Back to results</button>
+
+      <div class="mkt-hero">
+        <div class="mkt-hero-strip"></div>
+        <div class="mkt-hero-body">
+          <div class="mkt-hero-brand">ASUS</div>
+          <div class="mkt-hero-name">ProArt P16 H7606WV</div>
+          <div class="mkt-specs-row">
+            <span class="mkt-chip">Intel Core Ultra 9</span>
+            <span class="mkt-chip">RTX 4070</span>
+            <span class="mkt-chip">32GB RAM</span>
+            <span class="mkt-chip">1TB SSD</span>
+            <span class="mkt-chip">16"</span>
+            <span class="mkt-chip">MSRP $1,249</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cond-tabs">
+        <button class="cond-tab new-tab active">Brand New</button>
+        <button class="cond-tab ref-tab" onclick="showPage(6)">Refurbished</button>
+        <button class="cond-tab used-tab" onclick="showPage(7)">Second Hand</button>
+      </div>
+      <div class="cond-note">Full manufacturer warranty · Latest firmware · Sealed box</div>
+
+      <a class="listing-card" href="https://www.amazon.com/s?k=ASUS+ProArt+P16+H7606WV" target="_blank" rel="noopener">
+        <div class="listing-left">
+          <div class="store-initial">Az</div>
+          <div>
+            <div class="store-name-row"><div class="store-name">Amazon</div><span class="auth-badge">AUTHORIZED</span></div>
+            <div class="store-meta"><span class="stars">★★★★★</span> 4.7 · 2,841 reviews · Free 2-day delivery · Fulfilled by Amazon</div>
+          </div>
+        </div>
+        <div class="listing-right"><div class="listing-price">$1,249</div><div class="listing-cond cond-new">NEW</div></div>
+        <div class="listing-arrow">↗</div>
+      </a>
+
+      <a class="listing-card" href="https://www.bestbuy.com/site/searchpage.jsp?st=ASUS+ProArt+P16+H7606WV" target="_blank" rel="noopener">
+        <div class="listing-left">
+          <div class="store-initial">BB</div>
+          <div>
+            <div class="store-name-row"><div class="store-name">Best Buy</div><span class="auth-badge">AUTHORIZED</span></div>
+            <div class="store-meta"><span class="stars">★★★★☆</span> 4.5 · 1,203 reviews · In-stock · Free store pickup available</div>
+          </div>
+        </div>
+        <div class="listing-right"><div class="listing-price">$1,249</div><div class="listing-cond cond-new">NEW</div></div>
+        <div class="listing-arrow">↗</div>
+      </a>
+
+      <a class="listing-card" href="https://www.bhphotovideo.com/c/search?q=ASUS+ProArt+P16+H7606WV" target="_blank" rel="noopener">
+        <div class="listing-left">
+          <div class="store-initial">B&H</div>
+          <div>
+            <div class="store-name-row"><div class="store-name">B&amp;H Photo</div><span class="auth-badge">AUTHORIZED</span></div>
+            <div class="store-meta"><span class="stars">★★★★★</span> 4.8 · 892 reviews · Save $30 · Free expedited shipping</div>
+          </div>
+        </div>
+        <div class="listing-right"><div class="listing-price">$1,219</div><div class="listing-cond cond-new">NEW</div></div>
+        <div class="listing-arrow">↗</div>
+      </a>
+
+      <a class="listing-card" href="https://www.newegg.com/p/pl?d=ASUS+ProArt+P16+H7606WV" target="_blank" rel="noopener">
+        <div class="listing-left">
+          <div class="store-initial">NE</div>
+          <div>
+            <div class="store-name-row"><div class="store-name">Newegg</div><span class="auth-badge" style="background:var(--amber-l);color:var(--amber);border-color:rgba(201,123,42,.3)">SAVE $50</span></div>
+            <div class="store-meta"><span class="stars">★★★★☆</span> 4.3 · 441 reviews · Ships in 1–2 days</div>
+          </div>
+        </div>
+        <div class="listing-right"><div class="listing-price">$1,199</div><div class="listing-cond cond-new">NEW</div></div>
+        <div class="listing-arrow">↗</div>
+      </a>
+
+      <div class="mkt-disclaimer">LapTop is not affiliated with any retailer and earns no commission. Prices shown are indicative. Always verify the seller's return policy before purchasing.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 6 — WHERE TO BUY (Refurbished)
+════════════════════════════════════════ -->
+<div id="page6" class="page">
+  <nav>
+    <div class="nav-logo" onclick="showPage(1)"><span class="nav-dot"></span>LapTop</div>
+    <div class="nav-right">
+      <button class="nav-restart" onclick="showPage(4)">← Results</button>
+    </div>
+  </nav>
+
+  <div class="mkt-page">
+    <div class="mkt-inner">
+      <button class="mkt-back" onclick="showPage(4)">← Back to results</button>
+
+      <div class="mkt-hero">
+        <div class="mkt-hero-strip"></div>
+        <div class="mkt-hero-body">
+          <div class="mkt-hero-brand">ASUS</div>
+          <div class="mkt-hero-name">ProArt P16 H7606WV</div>
+          <div class="mkt-specs-row">
+            <span class="mkt-chip">Intel Core Ultra 9</span>
+            <span class="mkt-chip">RTX 4070</span>
+            <span class="mkt-chip">32GB RAM</span>
+            <span class="mkt-chip">1TB SSD</span>
+            <span class="mkt-chip">16"</span>
+            <span class="mkt-chip">MSRP $1,249</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cond-tabs">
+        <button class="cond-tab new-tab" onclick="showPage(5)">Brand New</button>
+        <button class="cond-tab ref-tab active">Refurbished</button>
+        <button class="cond-tab used-tab" onclick="showPage(7)">Second Hand</button>
+      </div>
+      <div class="cond-note">Professionally restored · Tested to manufacturer specs · 90-day to 1-year warranty · Save 15–25%</div>
+
+      <a class="listing-card" href="https://www.amazon.com/s?k=ASUS+ProArt+P16+H7606WV&rh=p_n_condition-type:16318190011" target="_blank" rel="noopener">
+        <div class="listing-left">
+          <div class="store-initial">Az</div>
+          <div>
+            <div class="store-name-row"><div class="store-name">Amazon Renewed</div><span class="auth-badge">AMAZON CERTIFIED</span></div>
+            <div class="store-meta"><span class="stars">★★★★★</span> 4.6 · 1,104 reviews · 1-year warranty · Free returns</div>
+          </div>
+        </div>
+        <div class="listing-right"><div class="listing-price">$1,049</div><div class="listing-cond cond-ref">REFURB</div></div>
+        <div class="listing-arrow">↗</div>
+      </a>
+
+      <a class="listing-card" href="https://www.bestbuy.com/site/searchpage.jsp?st=ASUS+ProArt+P16&condition=Refurbished" target="_blank" rel="noopener">
+        <div class="listing-left">
+          <div class="store-initial">BB</div>
+          <div>
+            <div class="store-name-row"><div class="store-name">Best Buy Outlet</div><span class="auth-badge">GEEK SQUAD CERTIFIED</span></div>
+            <div class="store-meta"><span class="stars">★★★★☆</span> 4.4 · 632 reviews · 90-day warranty · In-store pickup</div>
+          </div>
+        </div>
+        <div class="listing-right"><div class="listing-price">$999</div><div class="listing-cond cond-ref">REFURB</div></div>
+        <div class="listing-arrow">↗</div>
+      </a>
+
+      <a class="listing-card" href="https://www.backmarket.com/en-us/search?q=ASUS+ProArt+P16" target="_blank" rel="noopener">
+        <div class="listing-left">
+          <div class="store-initial">BM</div>
+          <div>
+            <div class="store-name-row"><div class="store-name">Back Market</div><span class="auth-badge">BACK MARKET VERIFIED</span></div>
+            <div class="store-meta"><span class="stars">★★★★★</span> 4.7 · 3,289 reviews · 1-year warranty · 30-day return</div>
+          </div>
+        </div>
+        <div class="listing-right"><div class="listing-price">$979</div><div class="listing-cond cond-ref">REFURB</div></div>
+        <div class="listing-arrow">↗</div>
+      </a>
+
+      <a class="listing-card" href="https://www.newegg.com/p/pl?d=ASUS+ProArt+P16+H7606WV&N=4131" target="_blank" rel="noopener">
+        <div class="listing-left">
+          <div class="store-initial">NE</div>
+          <div>
+            <div class="store-name-row"><div class="store-name">Newegg Renewed</div><span class="auth-badge" style="background:var(--amber-l);color:var(--amber);border-color:rgba(201,123,42,.3)">SAVE $270</span></div>
+            <div class="store-meta"><span class="stars">★★★★☆</span> 4.2 · 287 reviews · 90-day warranty · Ships in 2–3 days</div>
+          </div>
+        </div>
+        <div class="listing-right"><div class="listing-price">$979</div><div class="listing-cond cond-ref">REFURB</div></div>
+        <div class="listing-arrow">↗</div>
+      </a>
+
+      <div class="mkt-disclaimer">LapTop is not affiliated with any retailer and earns no commission. Refurbished products are restored to working condition but are not new. Verify warranty terms with each seller before purchasing.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE 7 — WHERE TO BUY (Second Hand)
+════════════════════════════════════════ -->
+<div id="page7" class="page">
+  <nav>
+    <div class="nav-logo" onclick="showPage(1)"><span class="nav-dot"></span>LapTop</div>
+    <div class="nav-right">
+      <button class="nav-restart" onclick="showPage(4)">← Results</button>
+    </div>
+  </nav>
+
+  <div class="mkt-page">
+    <div class="mkt-inner">
+      <button class="mkt-back" onclick="showPage(4)">← Back to results</button>
+
+      <div class="mkt-hero">
+        <div class="mkt-hero-strip"></div>
+        <div class="mkt-hero-body">
+          <div class="mkt-hero-brand">ASUS</div>
+          <div class="mkt-hero-name">ProArt P16 H7606WV</div>
+          <div class="mkt-specs-row">
+            <span class="mkt-chip">Intel Core Ultra 9</span>
+            <span class="mkt-chip">RTX 4070</span>
+            <span class="mkt-chip">32GB RAM</span>
+            <span class="mkt-chip">1TB SSD</span>
+            <span class="mkt-chip">16"</span>
+            <span class="mkt-chip">MSRP $1,249</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cond-tabs">
+        <button class="cond-tab new-tab" onclick="showPage(5)">Brand New</button>
+        <button class="cond-tab ref-tab" onclick="showPage(6)">Refurbished</button>
+        <button class="cond-tab used-tab active">Second Hand</button>
+      </div>
+      <div class="cond-note">Listed by private sellers · No warranty · Inspect carefully · Save 30–50% · Always meet in a public place</div>
+
+      <a class="listing-card" href="https://www.ebay.com/sch/i.html?_nkw=ASUS+ProArt+P16+H7606WV&LH_ItemCondition=3000" target="_blank" rel="noopener">
+        <div class="listing-left">
+          <div class="store-initial">eB</div>
+          <div>
+            <div class="store-name-row"><div class="store-name">eBay</div><span class="auth-badge">BUYER PROTECTION</span></div>
+            <div class="store-meta"><span class="stars">★★★★☆</span> Seller ratings vary · eBay Money Back Guarantee · Ships nationwide</div>
+          </div>
+        </div>
+        <div class="listing-right"><div class="listing-price">~$850</div><div class="listing-cond cond-used">USED</div></div>
+        <div class="listing-arrow">↗</div>
+      </a>
+
+      <a class="listing-card" href="https://swappa.com/buy/laptops?q=ASUS+ProArt" target="_blank" rel="noopener">
+        <div class="listing-left">
+          <div class="store-initial">Sw</div>
+          <div>
+            <div class="store-name-row"><div class="store-name">Swappa</div><span class="auth-badge">SWAPPA VERIFIED</span></div>
+            <div class="store-meta"><span class="stars">★★★★★</span> Peer-reviewed listings · PayPal protected · No junk fees</div>
+          </div>
+        </div>
+        <div class="listing-right"><div class="listing-price">~$820</div><div class="listing-cond cond-used">USED</div></div>
+        <div class="listing-arrow">↗</div>
+      </a>
+
+      <a class="listing-card" href="https://www.facebook.com/marketplace/search/?query=ASUS+ProArt+P16" target="_blank" rel="noopener">
+        <div class="listing-left">
+          <div class="store-initial">FB</div>
+          <div>
+            <div class="store-name-row"><div class="store-name">Facebook Marketplace</div><span class="auth-badge">LOCAL PICKUP</span></div>
+            <div class="store-meta">Local sellers · Cash or Venmo · No shipping fees · Negotiate in person</div>
+          </div>
+        </div>
+        <div class="listing-right"><div class="listing-price">~$750</div><div class="listing-cond cond-used">USED</div></div>
+        <div class="listing-arrow">↗</div>
+      </a>
+
+      <a class="listing-card" href="https://www.craigslist.org/search/sss?query=ASUS+ProArt+laptop" target="_blank" rel="noopener">
+        <div class="listing-left">
+          <div class="store-initial">CL</div>
+          <div>
+            <div class="store-name-row"><div class="store-name">Craigslist</div><span class="auth-badge">LOCAL</span></div>
+            <div class="store-meta">Local classifieds · Lowest prices · Cash only · Meet in public</div>
+          </div>
+        </div>
+        <div class="listing-right"><div class="listing-price">~$700</div><div class="listing-cond cond-used">USED</div></div>
+        <div class="listing-arrow">↗</div>
+      </a>
+
+      <div class="mkt-disclaimer">Second-hand purchases carry more risk. LapTop recommends meeting sellers in a public place, testing the laptop before paying, and using payment methods with buyer protection. Prices are estimated ranges only.</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  LAPTOP DATABASE
+// ═══════════════════════════════════════════════════════
+const LAPTOPS = [
+  {id:"l001",brand:"Acer",model:"Aspire 3 A315 N305",cpu:"Intel Core i3-N305",cpuS:38,gpu:"Intel UHD",gpuS:12,ram:8,sto:256,sc:15.6,os:"win",price:349,batt:10},
+  {id:"l002",brand:"Acer",model:"Aspire 5 A515 i5-1235U",cpu:"Intel Core i5-1235U",cpuS:58,gpu:"Intel Iris Xe",gpuS:20,ram:8,sto:512,sc:15.6,os:"win",price:449,batt:9},
+  {id:"l003",brand:"HP",model:"15-fd0xxx i3-1215U",cpu:"Intel Core i3-1215U",cpuS:42,gpu:"Intel UHD",gpuS:12,ram:8,sto:256,sc:15.6,os:"win",price:379,batt:8},
+  {id:"l004",brand:"HP",model:"255 G9 Ryzen 5 5625U",cpu:"AMD Ryzen 5 5625U",cpuS:60,gpu:"AMD Radeon iGPU",gpuS:22,ram:16,sto:512,sc:15.6,os:"win",price:499,batt:9},
+  {id:"l005",brand:"Lenovo",model:"IdeaPad 3 15 i5-1235U",cpu:"Intel Core i5-1235U",cpuS:58,gpu:"Intel Iris Xe",gpuS:20,ram:8,sto:512,sc:15.6,os:"win",price:469,batt:8},
+  {id:"l006",brand:"Lenovo",model:"IdeaPad 1 14 Ryzen 5 7520U",cpu:"AMD Ryzen 5 7520U",cpuS:50,gpu:"AMD Radeon 610M",gpuS:18,ram:8,sto:256,sc:14.0,os:"win",price:329,batt:9},
+  {id:"l007",brand:"ASUS",model:"Vivobook 15 X1504 i5",cpu:"Intel Core i5-1235U",cpuS:58,gpu:"Intel Iris Xe",gpuS:20,ram:8,sto:512,sc:15.6,os:"win",price:479,batt:8},
+  {id:"l008",brand:"Dell",model:"Inspiron 15 3520 i5-1235U",cpu:"Intel Core i5-1235U",cpuS:58,gpu:"Intel Iris Xe",gpuS:20,ram:8,sto:512,sc:15.6,os:"win",price:499,batt:8},
+  {id:"l009",brand:"HP",model:"Stream 14 N4120",cpu:"Intel Celeron N4120",cpuS:18,gpu:"Intel UHD 600",gpuS:8,ram:4,sto:64,sc:14.0,os:"win",price:279,batt:10},
+  {id:"l010",brand:"ASUS",model:"Vivobook S 15 OLED K5504",cpu:"Intel Core i7-13700H",cpuS:78,gpu:"NVIDIA RTX 3050",gpuS:40,ram:16,sto:512,sc:15.6,os:"win",price:849,batt:7},
+  {id:"l011",brand:"Lenovo",model:"IdeaPad 5 Pro 16 Ryzen 7",cpu:"AMD Ryzen 7 6800H",cpuS:78,gpu:"AMD Radeon RX 6600M",gpuS:60,ram:16,sto:512,sc:16.0,os:"win",price:899,batt:8},
+  {id:"l012",brand:"HP",model:"Envy x360 14 Ryzen 5 7530U",cpu:"AMD Ryzen 5 7530U",cpuS:62,gpu:"AMD Radeon iGPU",gpuS:22,ram:16,sto:512,sc:14.0,os:"win",price:699,batt:12},
+  {id:"l013",brand:"Acer",model:"Swift Go 16 Ultra 5 125H",cpu:"Intel Core Ultra 5 125H",cpuS:72,gpu:"Intel Arc iGPU",gpuS:40,ram:16,sto:512,sc:16.0,os:"win",price:799,batt:12},
+  {id:"l014",brand:"Dell",model:"Inspiron 16 Plus 7630 RTX 3050",cpu:"Intel Core i7-13700H",cpuS:78,gpu:"NVIDIA RTX 3050",gpuS:40,ram:16,sto:512,sc:16.0,os:"win",price:899,batt:7},
+  {id:"l015",brand:"Lenovo",model:"Yoga 7i 16 Ultra 5 125H",cpu:"Intel Core Ultra 5 125H",cpuS:72,gpu:"Intel Arc iGPU",gpuS:40,ram:16,sto:512,sc:16.0,os:"win",price:849,batt:12},
+  {id:"l016",brand:"ASUS",model:"ZenBook 14 UX3405 Ultra 5",cpu:"Intel Core Ultra 5 125H",cpuS:72,gpu:"Intel Arc iGPU",gpuS:40,ram:16,sto:512,sc:14.0,os:"win",price:799,batt:14},
+  {id:"l017",brand:"Microsoft",model:"Surface Laptop 5 i5",cpu:"Intel Core i5-1235U",cpuS:58,gpu:"Intel Iris Xe",gpuS:22,ram:8,sto:512,sc:13.5,os:"win",price:799,batt:15},
+  {id:"l018",brand:"HP",model:"Pavilion 16 Ryzen 7 8845HS",cpu:"AMD Ryzen 7 8845HS",cpuS:88,gpu:"AMD Radeon 780M",gpuS:32,ram:16,sto:512,sc:16.0,os:"win",price:699,batt:9},
+  {id:"l019",brand:"Samsung",model:"Galaxy Book3 360 15",cpu:"Intel Core i7-1360P",cpuS:68,gpu:"Intel Iris Xe",gpuS:24,ram:16,sto:512,sc:15.6,os:"win",price:899,batt:12},
+  {id:"l020",brand:"Acer",model:"Aspire 5 A515 Ryzen 7 5700U",cpu:"AMD Ryzen 7 5700U",cpuS:65,gpu:"AMD Radeon iGPU",gpuS:22,ram:16,sto:512,sc:15.6,os:"win",price:649,batt:9},
+  {id:"l021",brand:"Lenovo",model:"IdeaPad Slim 5 16 Ultra 5",cpu:"Intel Core Ultra 5 125U",cpuS:65,gpu:"Intel Arc iGPU",gpuS:35,ram:16,sto:512,sc:16.0,os:"win",price:749,batt:13},
+  {id:"l022",brand:"ASUS",model:"TUF Gaming F15 RTX 3050",cpu:"Intel Core i5-11400H",cpuS:64,gpu:"NVIDIA RTX 3050",gpuS:40,ram:16,sto:512,sc:15.6,os:"win",price:749,batt:6},
+  {id:"l023",brand:"Acer",model:"Nitro V 15 RTX 3050",cpu:"AMD Ryzen 5 7535HS",cpuS:70,gpu:"NVIDIA RTX 3050",gpuS:40,ram:8,sto:512,sc:15.6,os:"win",price:699,batt:6},
+  {id:"l024",brand:"HP",model:"Victus 15 RTX 3050",cpu:"Intel Core i5-12450H",cpuS:68,gpu:"NVIDIA RTX 3050",gpuS:40,ram:8,sto:512,sc:15.6,os:"win",price:749,batt:6},
+  {id:"l025",brand:"Apple",model:"MacBook Air 13 M2",cpu:"Apple M2 8-core",cpuS:82,gpu:"Apple M2 GPU 10-core",gpuS:48,ram:8,sto:256,sc:13.6,os:"mac",price:1099,batt:18},
+  {id:"l026",brand:"Apple",model:"MacBook Air 13 M2 16GB",cpu:"Apple M2 8-core",cpuS:82,gpu:"Apple M2 GPU 10-core",gpuS:48,ram:16,sto:512,sc:13.6,os:"mac",price:1299,batt:18},
+  {id:"l027",brand:"Apple",model:"MacBook Air 15 M2",cpu:"Apple M2 8-core",cpuS:82,gpu:"Apple M2 GPU 10-core",gpuS:48,ram:8,sto:256,sc:15.3,os:"mac",price:1299,batt:18},
+  {id:"l028",brand:"Apple",model:"MacBook Air 13 M3",cpu:"Apple M3 8-core",cpuS:90,gpu:"Apple M3 GPU 10-core",gpuS:55,ram:8,sto:256,sc:13.6,os:"mac",price:1099,batt:18},
+  {id:"l029",brand:"Apple",model:"MacBook Air 13 M3 16GB",cpu:"Apple M3 8-core",cpuS:90,gpu:"Apple M3 GPU 10-core",gpuS:55,ram:16,sto:512,sc:13.6,os:"mac",price:1299,batt:18},
+  {id:"l030",brand:"Dell",model:"XPS 13 9340 Ultra 7",cpu:"Intel Core Ultra 7 155U",cpuS:72,gpu:"Intel Arc iGPU",gpuS:38,ram:16,sto:512,sc:13.4,os:"win",price:1299,batt:12},
+  {id:"l031",brand:"HP",model:"Spectre x360 14 Ultra 5",cpu:"Intel Core Ultra 5 125H",cpuS:72,gpu:"Intel Arc iGPU",gpuS:40,ram:16,sto:512,sc:14.0,os:"win",price:1299,batt:14},
+  {id:"l032",brand:"Lenovo",model:"ThinkPad X1 Carbon Gen 12",cpu:"Intel Core Ultra 7 155U",cpuS:72,gpu:"Intel Arc iGPU",gpuS:38,ram:16,sto:512,sc:14.0,os:"win",price:1449,batt:15},
+  {id:"l033",brand:"ASUS",model:"ZenBook 14 OLED Ultra 7",cpu:"Intel Core Ultra 7 155H",cpuS:80,gpu:"Intel Arc iGPU",gpuS:40,ram:16,sto:512,sc:14.0,os:"win",price:1299,batt:14},
+  {id:"l034",brand:"ASUS",model:"TUF Gaming F15 RTX 4060",cpu:"Intel Core i7-13700H",cpuS:78,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:512,sc:15.6,os:"win",price:1099,batt:6},
+  {id:"l035",brand:"Dell",model:"G15 5530 RTX 4060",cpu:"Intel Core i7-13650HX",cpuS:80,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:512,sc:15.6,os:"win",price:1099,batt:6},
+  {id:"l036",brand:"Lenovo",model:"Legion 5 Gen 9 RTX 4060",cpu:"AMD Ryzen 7 7745HX",cpuS:86,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:512,sc:16.0,os:"win",price:1199,batt:6},
+  {id:"l037",brand:"HP",model:"Omen 16 RTX 4060",cpu:"Intel Core i7-13700HX",cpuS:82,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:512,sc:16.1,os:"win",price:1199,batt:6},
+  {id:"l038",brand:"MSI",model:"Katana 15 RTX 4060",cpu:"Intel Core i7-13620H",cpuS:77,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:512,sc:15.6,os:"win",price:999,batt:6},
+  {id:"l039",brand:"ASUS",model:"ProArt Studiobook 16 RTX 3070 Ti",cpu:"AMD Ryzen 9 6900HX",cpuS:82,gpu:"NVIDIA RTX 3070 Ti Laptop",gpuS:74,ram:16,sto:1024,sc:16.0,os:"win",price:1399,batt:7},
+  {id:"l040",brand:"Lenovo",model:"Yoga 9i 14 Ultra 7",cpu:"Intel Core Ultra 7 155H",cpuS:80,gpu:"Intel Arc iGPU",gpuS:40,ram:16,sto:1024,sc:14.0,os:"win",price:1399,batt:14},
+  {id:"l041",brand:"HP",model:"Envy 16 RTX 4060",cpu:"Intel Core i7-13700H",cpuS:78,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:1024,sc:16.0,os:"win",price:1399,batt:7},
+  {id:"l042",brand:"Samsung",model:"Galaxy Book4 Ultra 16 RTX 4070",cpu:"Intel Core Ultra 9 185H",cpuS:87,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:32,sto:1024,sc:16.0,os:"win",price:1499,batt:8},
+  {id:"l043",brand:"LG",model:"Gram 16 Ultra 5 125H",cpu:"Intel Core Ultra 5 125H",cpuS:72,gpu:"Intel Arc iGPU",gpuS:40,ram:16,sto:512,sc:16.0,os:"win",price:1199,batt:16},
+  {id:"l044",brand:"ASUS",model:"ROG Zephyrus G14 RTX 4060",cpu:"AMD Ryzen 9 7940HS",cpuS:88,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:512,sc:14.0,os:"win",price:1299,batt:8},
+  {id:"l045",brand:"Apple",model:"MacBook Pro 14 M3",cpu:"Apple M3 8-core",cpuS:90,gpu:"Apple M3 GPU 10-core",gpuS:55,ram:8,sto:512,sc:14.2,os:"mac",price:1599,batt:18},
+  {id:"l046",brand:"Apple",model:"MacBook Pro 14 M3 Pro",cpu:"Apple M3 Pro 11-core",cpuS:95,gpu:"Apple M3 Pro GPU 14-core",gpuS:68,ram:18,sto:512,sc:14.2,os:"mac",price:1999,batt:18},
+  {id:"l047",brand:"Apple",model:"MacBook Pro 16 M3 Pro",cpu:"Apple M3 Pro 12-core",cpuS:95,gpu:"Apple M3 Pro GPU 18-core",gpuS:70,ram:18,sto:512,sc:16.2,os:"mac",price:2499,batt:18},
+  {id:"l048",brand:"Apple",model:"MacBook Pro 14 M4 Pro",cpu:"Apple M4 Pro 12-core",cpuS:98,gpu:"Apple M4 Pro GPU 20-core",gpuS:80,ram:24,sto:512,sc:14.2,os:"mac",price:1999,batt:18},
+  {id:"l049",brand:"Dell",model:"XPS 15 9530 RTX 4060",cpu:"Intel Core i7-13700H",cpuS:78,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:512,sc:15.6,os:"win",price:1799,batt:7},
+  {id:"l050",brand:"Dell",model:"XPS 15 9530 RTX 4070",cpu:"Intel Core i9-13900H",cpuS:85,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:32,sto:1024,sc:15.6,os:"win",price:2299,batt:6},
+  {id:"l051",brand:"ASUS",model:"ROG Zephyrus G16 RTX 4080",cpu:"Intel Core Ultra 9 185H",cpuS:87,gpu:"NVIDIA RTX 4080 Laptop",gpuS:85,ram:16,sto:1024,sc:16.0,os:"win",price:2299,batt:7},
+  {id:"l052",brand:"Lenovo",model:"ThinkPad P16 RTX A1000",cpu:"AMD Ryzen 9 Pro 7945HX",cpuS:88,gpu:"NVIDIA RTX A1000 Laptop",gpuS:60,ram:16,sto:512,sc:16.0,os:"win",price:1799,batt:8},
+  {id:"l053",brand:"HP",model:"ZBook Firefly 16 G10",cpu:"Intel Core i7-1360P",cpuS:68,gpu:"Intel Arc iGPU",gpuS:40,ram:32,sto:1024,sc:16.0,os:"win",price:1899,batt:14},
+  {id:"l054",brand:"MSI",model:"Creator Z16P RTX 4070",cpu:"Intel Core i9-12900H",cpuS:82,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:32,sto:1024,sc:16.0,os:"win",price:1999,batt:6},
+  {id:"l055",brand:"Lenovo",model:"Legion Pro 5i RTX 4070",cpu:"Intel Core i9-13900HX",cpuS:92,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:16,sto:1024,sc:16.0,os:"win",price:1699,batt:6},
+  {id:"l056",brand:"ASUS",model:"ROG Strix Scar 15 RTX 4080",cpu:"AMD Ryzen 9 7945HX",cpuS:88,gpu:"NVIDIA RTX 4080 Laptop",gpuS:85,ram:16,sto:1024,sc:15.6,os:"win",price:2199,batt:5},
+  {id:"l057",brand:"Razer",model:"Blade 14 RTX 4070",cpu:"AMD Ryzen 9 7940HS",cpuS:88,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:16,sto:1024,sc:14.0,os:"win",price:2099,batt:7},
+  {id:"l058",brand:"ASUS",model:"ProArt P16 Ultra 9 RTX 4070",cpu:"Intel Core Ultra 9 185H",cpuS:87,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:32,sto:1024,sc:16.0,os:"win",price:1899,batt:8},
+  {id:"l059",brand:"HP",model:"Omen Transcend 16 RTX 4070",cpu:"Intel Core Ultra 9 185H",cpuS:87,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:32,sto:2048,sc:16.0,os:"win",price:1799,batt:8},
+  {id:"l060",brand:"Dell",model:"Alienware m16 R2 RTX 4070",cpu:"Intel Core Ultra 7 155HX",cpuS:90,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:16,sto:1024,sc:16.0,os:"win",price:1899,batt:5},
+  {id:"l061",brand:"Lenovo",model:"ThinkBook 16p RTX 4060",cpu:"Intel Core Ultra 7 155H",cpuS:80,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:32,sto:1024,sc:16.0,os:"win",price:1599,batt:7},
+  {id:"l062",brand:"MSI",model:"Stealth 16 RTX 4070 Ultra 7",cpu:"Intel Core Ultra 7 155H",cpuS:80,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:32,sto:1024,sc:16.0,os:"win",price:2099,batt:7},
+  {id:"l063",brand:"ASUS",model:"ZenBook Pro 14 OLED RTX 4060",cpu:"Intel Core Ultra 9 185H",cpuS:87,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:32,sto:1024,sc:14.5,os:"win",price:1799,batt:8},
+  {id:"l064",brand:"Apple",model:"MacBook Pro 16 M3 Max",cpu:"Apple M3 Max 16-core",cpuS:98,gpu:"Apple M3 Max GPU 40-core",gpuS:88,ram:48,sto:1024,sc:16.2,os:"mac",price:3499,batt:18},
+  {id:"l065",brand:"Apple",model:"MacBook Pro 14 M4 Max",cpu:"Apple M4 Max 14-core",cpuS:99,gpu:"Apple M4 Max GPU 32-core",gpuS:92,ram:36,sto:512,sc:14.2,os:"mac",price:2499,batt:18},
+  {id:"l066",brand:"Dell",model:"Alienware m18 RTX 4090",cpu:"Intel Core i9-13900HX",cpuS:92,gpu:"NVIDIA RTX 4090 Laptop",gpuS:92,ram:32,sto:2048,sc:18.0,os:"win",price:3499,batt:4},
+  {id:"l067",brand:"ASUS",model:"ROG Strix SCAR 18 RTX 4090",cpu:"Intel Core i9-14900HX",cpuS:94,gpu:"NVIDIA RTX 4090 Laptop",gpuS:92,ram:32,sto:2048,sc:18.0,os:"win",price:3299,batt:4},
+  {id:"l068",brand:"Lenovo",model:"ThinkPad P16 RTX 3500 Ada",cpu:"Intel Core i9-13980HX",cpuS:94,gpu:"NVIDIA RTX 3500 Ada Laptop",gpuS:72,ram:32,sto:1024,sc:16.0,os:"win",price:3299,batt:7},
+  {id:"l069",brand:"HP",model:"ZBook Studio 16 G10 RTX 4070",cpu:"Intel Core i9-13900H",cpuS:85,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:32,sto:1024,sc:16.0,os:"win",price:2699,batt:8},
+  {id:"l070",brand:"Razer",model:"Blade 18 RTX 4080",cpu:"Intel Core i9-13950HX",cpuS:92,gpu:"NVIDIA RTX 4080 Laptop",gpuS:85,ram:32,sto:2048,sc:18.0,os:"win",price:3499,batt:4},
+  {id:"l071",brand:"ASUS",model:"ProArt Studiobook Pro 16 RTX 4000 Ada",cpu:"Intel Core i9-13980HX",cpuS:94,gpu:"NVIDIA RTX 4000 Ada Laptop",gpuS:74,ram:64,sto:2048,sc:16.0,os:"win",price:3499,batt:7},
+  {id:"l072",brand:"Lenovo",model:"Legion Pro 7i RTX 4090",cpu:"Intel Core i9-14900HX",cpuS:94,gpu:"NVIDIA RTX 4090 Laptop",gpuS:92,ram:32,sto:1024,sc:16.0,os:"win",price:2999,batt:5},
+  {id:"l073",brand:"Razer",model:"Blade 16 RTX 4080",cpu:"Intel Core i9-13950HX",cpuS:92,gpu:"NVIDIA RTX 4080 Laptop",gpuS:85,ram:32,sto:1024,sc:16.0,os:"win",price:2999,batt:5},
+  {id:"l074",brand:"MSI",model:"Titan GT77 RTX 4090",cpu:"Intel Core i9-13980HX",cpuS:94,gpu:"NVIDIA RTX 4090 Laptop",gpuS:92,ram:64,sto:4096,sc:17.3,os:"win",price:3999,batt:3},
+  {id:"l075",brand:"Acer",model:"Predator Helios 16 RTX 4080",cpu:"Intel Core i9-14900HX",cpuS:94,gpu:"NVIDIA RTX 4080 Laptop",gpuS:85,ram:32,sto:1024,sc:16.0,os:"win",price:2199,batt:7},
+  {id:"l076",brand:"HP",model:"Omen 16 RTX 4070",cpu:"Intel Core i7-13700HX",cpuS:82,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:16,sto:1024,sc:16.1,os:"win",price:1499,batt:6},
+  {id:"l077",brand:"Lenovo",model:"Legion 5i Gen 9 RTX 4070",cpu:"Intel Core i9-13900HX",cpuS:92,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:32,sto:1024,sc:16.0,os:"win",price:1599,batt:6},
+  {id:"l078",brand:"ASUS",model:"ROG Zephyrus G14 2024 RTX 4070",cpu:"AMD Ryzen AI 9 HX 370",cpuS:91,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:32,sto:1024,sc:14.0,os:"win",price:1799,batt:8},
+  {id:"l079",brand:"Dell",model:"Precision 7680 RTX 3500 Ada",cpu:"Intel Core i9-13950HX",cpuS:92,gpu:"NVIDIA RTX 3500 Ada Laptop",gpuS:72,ram:64,sto:2048,sc:16.0,os:"win",price:4299,batt:7},
+  {id:"l080",brand:"Lenovo",model:"Legion Pro 7i Gen 9 RTX 4090",cpu:"Intel Core i9-14900HX",cpuS:94,gpu:"NVIDIA RTX 4090 Laptop",gpuS:92,ram:32,sto:1024,sc:16.0,os:"win",price:2999,batt:5}
+,
+{id:"l081",brand:"Lenovo",model:"IdeaPad 1 15 AMD 3020e",cpu:"AMD 3020e",cpuS:14,gpu:"AMD Radeon RX Vega 3",gpuS:8,ram:4,sto:128,sc:15.6,os:"win",price:249,batt:8},
+  {id:"l082",brand:"HP",model:"Laptop 14 Celeron N4500",cpu:"Intel Celeron N4500",cpuS:20,gpu:"Intel UHD 600",gpuS:8,ram:4,sto:128,sc:14.0,os:"win",price:289,batt:9},
+  {id:"l083",brand:"Acer",model:"Aspire 3 A314 Celeron N4500",cpu:"Intel Celeron N4500",cpuS:20,gpu:"Intel UHD 600",gpuS:8,ram:4,sto:256,sc:14.0,os:"win",price:299,batt:10},
+  {id:"l084",brand:"Dell",model:"Inspiron 15 3511 i3-1115G4",cpu:"Intel Core i3-1115G4",cpuS:38,gpu:"Intel UHD",gpuS:12,ram:8,sto:256,sc:15.6,os:"win",price:349,batt:8},
+  {id:"l085",brand:"HP",model:"15-ef2xxx Ryzen 3 5300U",cpu:"AMD Ryzen 3 5300U",cpuS:48,gpu:"AMD Radeon iGPU",gpuS:18,ram:8,sto:256,sc:15.6,os:"win",price:369,batt:9},
+  {id:"l086",brand:"Lenovo",model:"IdeaPad Flex 3 11 Celeron",cpu:"Intel Celeron N4020",cpuS:16,gpu:"Intel UHD 600",gpuS:8,ram:4,sto:64,sc:11.6,os:"win",price:259,batt:10},
+  {id:"l087",brand:"ASUS",model:"E510MA Celeron N4020",cpu:"Intel Celeron N4020",cpuS:16,gpu:"Intel UHD 600",gpuS:8,ram:4,sto:128,sc:15.6,os:"win",price:279,batt:10},
+  {id:"l088",brand:"Acer",model:"Aspire 3 A315 Ryzen 3 7320U",cpu:"AMD Ryzen 3 7320U",cpuS:44,gpu:"AMD Radeon 610M",gpuS:16,ram:8,sto:256,sc:15.6,os:"win",price:349,batt:10},
+  {id:"l089",brand:"HP",model:"Chromebook 14 G5",cpu:"Intel Celeron N3350",cpuS:15,gpu:"Intel HD 500",gpuS:8,ram:4,sto:32,sc:14.0,os:"chr",price:299,batt:12},
+  {id:"l090",brand:"Lenovo",model:"Chromebook 3 11 MT8173C",cpu:"MediaTek MT8173C",cpuS:12,gpu:"PowerVR GX6250",gpuS:6,ram:4,sto:32,sc:11.6,os:"chr",price:269,batt:12},
+  {id:"l091",brand:"ASUS",model:"Chromebook C423 Celeron N3350",cpu:"Intel Celeron N3350",cpuS:15,gpu:"Intel HD 500",gpuS:8,ram:4,sto:32,sc:14.0,os:"chr",price:279,batt:12},
+  {id:"l092",brand:"Dell",model:"Chromebook 3100 Celeron N4020",cpu:"Intel Celeron N4020",cpuS:16,gpu:"Intel UHD 600",gpuS:8,ram:4,sto:32,sc:11.6,os:"chr",price:299,batt:14},
+  {id:"l093",brand:"Acer",model:"Chromebook 314 C933 Celeron",cpu:"Intel Celeron N4020",cpuS:16,gpu:"Intel UHD 600",gpuS:8,ram:4,sto:64,sc:14.0,os:"chr",price:279,batt:14},
+  {id:"l094",brand:"HP",model:"255 G8 Ryzen 3 3250U",cpu:"AMD Ryzen 3 3250U",cpuS:42,gpu:"AMD Radeon iGPU",gpuS:16,ram:8,sto:256,sc:15.6,os:"win",price:349,batt:8},
+  {id:"l095",brand:"Lenovo",model:"IdeaPad 3 15 Ryzen 5 5500U",cpu:"AMD Ryzen 5 5500U",cpuS:62,gpu:"AMD Radeon iGPU",gpuS:22,ram:8,sto:256,sc:15.6,os:"win",price:429,batt:9},
+  {id:"l096",brand:"ASUS",model:"Vivobook 14 X1402 i3-1215U",cpu:"Intel Core i3-1215U",cpuS:42,gpu:"Intel UHD",gpuS:12,ram:8,sto:256,sc:14.0,os:"win",price:379,batt:9},
+  {id:"l097",brand:"Dell",model:"Inspiron 14 3420 i5-1235U",cpu:"Intel Core i5-1235U",cpuS:58,gpu:"Intel Iris Xe",gpuS:20,ram:8,sto:512,sc:14.0,os:"win",price:449,batt:8},
+  {id:"l098",brand:"Acer",model:"Aspire 3 A517 i5-1235U",cpu:"Intel Core i5-1235U",cpuS:58,gpu:"Intel Iris Xe",gpuS:20,ram:16,sto:512,sc:17.3,os:"win",price:499,batt:8},
+  {id:"l099",brand:"HP",model:"15-dy5xxx i5-1235U",cpu:"Intel Core i5-1235U",cpuS:58,gpu:"Intel Iris Xe",gpuS:20,ram:8,sto:512,sc:15.6,os:"win",price:469,batt:8},
+  {id:"l100",brand:"Lenovo",model:"IdeaPad Slim 3 15 i5-12450H",cpu:"Intel Core i5-12450H",cpuS:68,gpu:"Intel UHD",gpuS:22,ram:8,sto:512,sc:15.6,os:"win",price:459,batt:8},
+  {id:"l101",brand:"HP",model:"Laptop 17 i5-1235U",cpu:"Intel Core i5-1235U",cpuS:58,gpu:"Intel Iris Xe",gpuS:20,ram:8,sto:512,sc:17.3,os:"win",price:519,batt:7},
+  {id:"l102",brand:"ASUS",model:"Vivobook 17 X1704 i5",cpu:"Intel Core i5-1235U",cpuS:58,gpu:"Intel Iris Xe",gpuS:20,ram:16,sto:512,sc:17.3,os:"win",price:549,batt:8},
+  {id:"l103",brand:"Dell",model:"Vostro 15 3520 i5-1235U",cpu:"Intel Core i5-1235U",cpuS:58,gpu:"Intel Iris Xe",gpuS:20,ram:16,sto:512,sc:15.6,os:"win",price:499,batt:8},
+  {id:"l104",brand:"Acer",model:"TravelMate B3 TMB311",cpu:"Intel Celeron N4500",cpuS:20,gpu:"Intel UHD 600",gpuS:8,ram:4,sto:128,sc:11.6,os:"win",price:369,batt:10},
+  {id:"l105",brand:"Lenovo",model:"IdeaPad 3 14 i3-1215U",cpu:"Intel Core i3-1215U",cpuS:42,gpu:"Intel UHD",gpuS:12,ram:8,sto:256,sc:14.0,os:"win",price:369,batt:9},
+  {id:"l106",brand:"HP",model:"Stream 11 Intel N4020",cpu:"Intel Celeron N4020",cpuS:16,gpu:"Intel UHD 600",gpuS:8,ram:4,sto:64,sc:11.6,os:"win",price:269,batt:9},
+  {id:"l107",brand:"ASUS",model:"Vivobook Go 15 Ryzen 3 7320U",cpu:"AMD Ryzen 3 7320U",cpuS:44,gpu:"AMD Radeon 610M",gpuS:16,ram:8,sto:256,sc:15.6,os:"win",price:399,batt:10},
+  {id:"l108",brand:"Acer",model:"Aspire 5 A514 Ryzen 5 5500U",cpu:"AMD Ryzen 5 5500U",cpuS:62,gpu:"AMD Radeon iGPU",gpuS:22,ram:8,sto:512,sc:14.0,os:"win",price:479,batt:9},
+  {id:"l109",brand:"Dell",model:"Inspiron 15 3525 Ryzen 5 5625U",cpu:"AMD Ryzen 5 5625U",cpuS:60,gpu:"AMD Radeon iGPU",gpuS:22,ram:8,sto:512,sc:15.6,os:"win",price:499,batt:9},
+  {id:"l110",brand:"Lenovo",model:"IdeaPad 1 14 Ryzen 7 5700U",cpu:"AMD Ryzen 7 5700U",cpuS:65,gpu:"AMD Radeon iGPU",gpuS:22,ram:16,sto:512,sc:14.0,os:"win",price:529,batt:9},
+  {id:"l111",brand:"HP",model:"Envy 13 i5-1235U",cpu:"Intel Core i5-1235U",cpuS:58,gpu:"Intel Iris Xe",gpuS:22,ram:8,sto:512,sc:13.3,os:"win",price:549,batt:12},
+  {id:"l112",brand:"ASUS",model:"Zenbook 13 OLED UX325 i5",cpu:"Intel Core i5-1235U",cpuS:58,gpu:"Intel Iris Xe",gpuS:22,ram:8,sto:512,sc:13.3,os:"win",price:599,batt:14},
+  {id:"l113",brand:"Microsoft",model:"Surface Laptop Go 2 i5",cpu:"Intel Core i5-1135G7",cpuS:52,gpu:"Intel Iris Xe",gpuS:20,ram:8,sto:256,sc:12.4,os:"win",price:549,batt:13},
+  {id:"l114",brand:"Acer",model:"Swift 3 SF314 i5-1235U",cpu:"Intel Core i5-1235U",cpuS:58,gpu:"Intel Iris Xe",gpuS:22,ram:16,sto:512,sc:14.0,os:"win",price:579,batt:12},
+  {id:"l115",brand:"Samsung",model:"Galaxy Book2 360 13",cpu:"Intel Core i5-1235U",cpuS:58,gpu:"Intel Iris Xe",gpuS:22,ram:8,sto:256,sc:13.3,os:"win",price:549,batt:12},
+  {id:"l116",brand:"LG",model:"Gram 14Z90Q i5-1235U",cpu:"Intel Core i5-1235U",cpuS:58,gpu:"Intel Iris Xe",gpuS:22,ram:16,sto:512,sc:14.0,os:"win",price:599,batt:16},
+  {id:"l117",brand:"HP",model:"Pavilion 15 i5-1235U",cpu:"Intel Core i5-1235U",cpuS:58,gpu:"Intel Iris Xe",gpuS:22,ram:16,sto:512,sc:15.6,os:"win",price:549,batt:9},
+  {id:"l118",brand:"Lenovo",model:"IdeaPad Slim 5 14 i5-12500H",cpu:"Intel Core i5-12500H",cpuS:70,gpu:"Intel Iris Xe",gpuS:24,ram:16,sto:512,sc:14.0,os:"win",price:599,batt:10},
+  {id:"l119",brand:"Dell",model:"Inspiron 14 5425 Ryzen 5 5625U",cpu:"AMD Ryzen 5 5625U",cpuS:60,gpu:"AMD Radeon iGPU",gpuS:22,ram:16,sto:512,sc:14.0,os:"win",price:579,batt:10},
+  {id:"l120",brand:"ASUS",model:"Vivobook S 14 OLED K3402 i5",cpu:"Intel Core i5-12500H",cpuS:70,gpu:"Intel Iris Xe",gpuS:24,ram:8,sto:512,sc:14.0,os:"win",price:599,batt:10},
+  {id:"l121",brand:"HP",model:"Envy x360 15 Ryzen 7 7730U",cpu:"AMD Ryzen 7 7730U",cpuS:72,gpu:"AMD Radeon iGPU",gpuS:22,ram:16,sto:512,sc:15.6,os:"win",price:849,batt:11},
+  {id:"l122",brand:"Dell",model:"Inspiron 16 5625 Ryzen 7 5825U",cpu:"AMD Ryzen 7 5825U",cpuS:66,gpu:"AMD Radeon iGPU",gpuS:22,ram:16,sto:512,sc:16.0,os:"win",price:699,batt:10},
+  {id:"l123",brand:"Lenovo",model:"Yoga 7 14 Ryzen 5 7535U",cpu:"AMD Ryzen 5 7535U",cpuS:62,gpu:"AMD Radeon 660M",gpuS:26,ram:16,sto:512,sc:14.0,os:"win",price:749,batt:12},
+  {id:"l124",brand:"ASUS",model:"Zenbook 14 UX425 i7-1165G7",cpu:"Intel Core i7-1165G7",cpuS:60,gpu:"Intel Iris Xe",gpuS:24,ram:16,sto:512,sc:14.0,os:"win",price:799,batt:11},
+  {id:"l125",brand:"Acer",model:"Swift X 14 Ryzen 5 7535U",cpu:"AMD Ryzen 5 7535U",cpuS:62,gpu:"AMD Radeon 660M",gpuS:26,ram:16,sto:512,sc:14.0,os:"win",price:699,batt:11},
+  {id:"l126",brand:"HP",model:"Spectre x360 13 i7-1255U",cpu:"Intel Core i7-1255U",cpuS:66,gpu:"Intel Iris Xe",gpuS:24,ram:16,sto:512,sc:13.5,os:"win",price:999,batt:14},
+  {id:"l127",brand:"Samsung",model:"Galaxy Book3 Pro 14",cpu:"Intel Core i5-1340P",cpuS:65,gpu:"Intel Iris Xe",gpuS:24,ram:16,sto:512,sc:14.0,os:"win",price:999,batt:15},
+  {id:"l128",brand:"LG",model:"Gram 16 i5-1340P",cpu:"Intel Core i5-1340P",cpuS:65,gpu:"Intel Iris Xe",gpuS:24,ram:16,sto:512,sc:16.0,os:"win",price:999,batt:17},
+  {id:"l129",brand:"Lenovo",model:"ThinkPad E14 Gen 5 Ryzen 7",cpu:"AMD Ryzen 7 7730U",cpuS:72,gpu:"AMD Radeon iGPU",gpuS:22,ram:16,sto:512,sc:14.0,os:"win",price:849,batt:10},
+  {id:"l130",brand:"Dell",model:"Vostro 16 5635 Ryzen 7 7730U",cpu:"AMD Ryzen 7 7730U",cpuS:72,gpu:"AMD Radeon iGPU",gpuS:22,ram:16,sto:512,sc:16.0,os:"win",price:799,batt:10},
+  {id:"l131",brand:"ASUS",model:"ExpertBook B1 B1502 i5-1235U",cpu:"Intel Core i5-1235U",cpuS:58,gpu:"Intel Iris Xe",gpuS:22,ram:16,sto:512,sc:15.6,os:"win",price:699,batt:10},
+  {id:"l132",brand:"HP",model:"ProBook 455 G10 Ryzen 5 7530U",cpu:"AMD Ryzen 5 7530U",cpuS:62,gpu:"AMD Radeon iGPU",gpuS:22,ram:16,sto:512,sc:15.6,os:"win",price:749,batt:10},
+  {id:"l133",brand:"Lenovo",model:"ThinkPad L15 Gen 4 i5-1335U",cpu:"Intel Core i5-1335U",cpuS:60,gpu:"Intel Iris Xe",gpuS:22,ram:16,sto:512,sc:15.6,os:"win",price:899,batt:10},
+  {id:"l134",brand:"Microsoft",model:"Surface Laptop 4 i5 13",cpu:"Intel Core i5-1145G7",cpuS:56,gpu:"Intel Iris Xe",gpuS:22,ram:8,sto:512,sc:13.5,os:"win",price:699,batt:14},
+  {id:"l135",brand:"Microsoft",model:"Surface Laptop 5 Ryzen 5",cpu:"AMD Ryzen 5 4680U",cpuS:60,gpu:"AMD Radeon iGPU",gpuS:22,ram:8,sto:256,sc:13.5,os:"win",price:799,batt:15},
+  {id:"l136",brand:"HP",model:"Pavilion Plus 14 i5-12500H",cpu:"Intel Core i5-12500H",cpuS:70,gpu:"Intel Iris Xe",gpuS:24,ram:16,sto:512,sc:14.0,os:"win",price:749,batt:10},
+  {id:"l137",brand:"Dell",model:"XPS 13 9315 i5-1230U",cpu:"Intel Core i5-1230U",cpuS:55,gpu:"Intel Iris Xe",gpuS:22,ram:8,sto:512,sc:13.4,os:"win",price:799,batt:11},
+  {id:"l138",brand:"ASUS",model:"ZenBook 14 UM433 Ryzen 7 5700U",cpu:"AMD Ryzen 7 5700U",cpuS:65,gpu:"AMD Radeon iGPU",gpuS:22,ram:16,sto:512,sc:14.0,os:"win",price:749,batt:12},
+  {id:"l139",brand:"Acer",model:"Aspire 5 A515 i7-12650H",cpu:"Intel Core i7-12650H",cpuS:74,gpu:"Intel Iris Xe",gpuS:24,ram:16,sto:512,sc:15.6,os:"win",price:699,batt:9},
+  {id:"l140",brand:"Lenovo",model:"IdeaPad 5 15 i7-1255U",cpu:"Intel Core i7-1255U",cpuS:66,gpu:"Intel Iris Xe",gpuS:24,ram:16,sto:512,sc:15.6,os:"win",price:749,batt:10},
+  {id:"l141",brand:"HP",model:"Victus 16 RTX 3050 Ti",cpu:"Intel Core i5-12450H",cpuS:68,gpu:"NVIDIA RTX 3050 Ti",gpuS:45,ram:16,sto:512,sc:16.1,os:"win",price:799,batt:6},
+  {id:"l142",brand:"ASUS",model:"TUF Gaming A15 RTX 3050",cpu:"AMD Ryzen 7 6800H",cpuS:78,gpu:"NVIDIA RTX 3050",gpuS:40,ram:16,sto:512,sc:15.6,os:"win",price:849,batt:6},
+  {id:"l143",brand:"Acer",model:"Nitro 5 AN517 RTX 3050",cpu:"Intel Core i5-12500H",cpuS:70,gpu:"NVIDIA RTX 3050",gpuS:40,ram:8,sto:512,sc:17.3,os:"win",price:799,batt:6},
+  {id:"l144",brand:"Lenovo",model:"IdeaPad Gaming 3 RTX 3050",cpu:"AMD Ryzen 5 6600H",cpuS:72,gpu:"NVIDIA RTX 3050",gpuS:40,ram:8,sto:512,sc:15.6,os:"win",price:749,batt:6},
+  {id:"l145",brand:"Dell",model:"G15 5515 RTX 3050",cpu:"AMD Ryzen 5 5600H",cpuS:66,gpu:"NVIDIA RTX 3050",gpuS:40,ram:8,sto:512,sc:15.6,os:"win",price:749,batt:6},
+  {id:"l146",brand:"MSI",model:"GF63 Thin RTX 3050",cpu:"Intel Core i5-12450H",cpuS:68,gpu:"NVIDIA RTX 3050",gpuS:40,ram:8,sto:512,sc:15.6,os:"win",price:699,batt:5},
+  {id:"l147",brand:"HP",model:"Omen 15 RTX 3060",cpu:"AMD Ryzen 7 5800H",cpuS:76,gpu:"NVIDIA RTX 3060",gpuS:58,ram:16,sto:512,sc:15.6,os:"win",price:999,batt:6},
+  {id:"l148",brand:"Acer",model:"Nitro 5 AN515 RTX 3060",cpu:"Intel Core i7-12700H",cpuS:78,gpu:"NVIDIA RTX 3060",gpuS:58,ram:8,sto:512,sc:15.6,os:"win",price:949,batt:5},
+  {id:"l149",brand:"ASUS",model:"TUF Gaming F17 RTX 3060",cpu:"Intel Core i7-12700H",cpuS:78,gpu:"NVIDIA RTX 3060",gpuS:58,ram:16,sto:512,sc:17.3,os:"win",price:999,batt:6},
+  {id:"l150",brand:"Lenovo",model:"Legion 5 Gen 7 RTX 3060",cpu:"AMD Ryzen 5 6600H",cpuS:72,gpu:"NVIDIA RTX 3060",gpuS:58,ram:16,sto:512,sc:15.6,os:"win",price:999,batt:6},
+  {id:"l151",brand:"Lenovo",model:"ThinkPad X1 Carbon Gen 11 i5",cpu:"Intel Core i5-1345U",cpuS:62,gpu:"Intel Iris Xe",gpuS:22,ram:16,sto:512,sc:14.0,os:"win",price:999,batt:16},
+  {id:"l152",brand:"HP",model:"EliteBook 845 G10 Ryzen 5",cpu:"AMD Ryzen 5 7540U",cpuS:64,gpu:"AMD Radeon 740M",gpuS:28,ram:16,sto:512,sc:14.0,os:"win",price:899,batt:12},
+  {id:"l153",brand:"Dell",model:"Latitude 5540 i5-1345U",cpu:"Intel Core i5-1345U",cpuS:62,gpu:"Intel Iris Xe",gpuS:22,ram:16,sto:512,sc:15.6,os:"win",price:949,batt:12},
+  {id:"l154",brand:"ASUS",model:"ExpertBook B9 OLED B9403 i7",cpu:"Intel Core i7-1355U",cpuS:65,gpu:"Intel Iris Xe",gpuS:22,ram:16,sto:512,sc:14.0,os:"win",price:999,batt:16},
+  {id:"l155",brand:"HP",model:"Envy 17 i7-1355U",cpu:"Intel Core i7-1355U",cpuS:65,gpu:"Intel Iris Xe",gpuS:24,ram:16,sto:512,sc:17.3,os:"win",price:999,batt:9},
+  {id:"l156",brand:"Samsung",model:"Galaxy Book3 Ultra 14",cpu:"Intel Core i7-13700H",cpuS:78,gpu:"NVIDIA RTX 4050",gpuS:55,ram:16,sto:512,sc:14.0,os:"win",price:999,batt:9},
+  {id:"l157",brand:"Acer",model:"Swift X SFX14 RTX 3050 Ti",cpu:"AMD Ryzen 7 5825U",cpuS:66,gpu:"NVIDIA RTX 3050 Ti",gpuS:45,ram:16,sto:512,sc:14.0,os:"win",price:849,batt:8},
+  {id:"l158",brand:"Lenovo",model:"Yoga Slim 7 Pro 14 Ryzen 9",cpu:"AMD Ryzen 9 5900HX",cpuS:80,gpu:"NVIDIA RTX 3050",gpuS:40,ram:16,sto:512,sc:14.0,os:"win",price:999,batt:10},
+  {id:"l159",brand:"ASUS",model:"Vivobook Pro 15 OLED RTX 3050",cpu:"AMD Ryzen 7 5800H",cpuS:76,gpu:"NVIDIA RTX 3050",gpuS:40,ram:16,sto:512,sc:15.6,os:"win",price:899,batt:7},
+  {id:"l160",brand:"Dell",model:"Inspiron 15 5515 Ryzen 7 5800H",cpu:"AMD Ryzen 7 5800H",cpuS:76,gpu:"AMD Radeon RX 5500M",gpuS:50,ram:16,sto:512,sc:15.6,os:"win",price:849,batt:8},
+  {id:"l161",brand:"HP",model:"Envy 15 RTX 3050 Ti",cpu:"Intel Core i7-11800H",cpuS:72,gpu:"NVIDIA RTX 3050 Ti",gpuS:45,ram:16,sto:512,sc:15.6,os:"win",price:999,batt:7},
+  {id:"l162",brand:"Acer",model:"ConceptD 3 i7-12700H",cpu:"Intel Core i7-12700H",cpuS:78,gpu:"NVIDIA RTX 3050 Ti",gpuS:45,ram:16,sto:512,sc:15.6,os:"win",price:999,batt:8},
+  {id:"l163",brand:"LG",model:"Gram 17 i7-1360P",cpu:"Intel Core i7-1360P",cpuS:68,gpu:"Intel Iris Xe",gpuS:24,ram:16,sto:1024,sc:17.0,os:"win",price:999,batt:17},
+  {id:"l164",brand:"Lenovo",model:"Yoga 9i 14 i7-1260P",cpu:"Intel Core i7-1260P",cpuS:68,gpu:"Intel Iris Xe",gpuS:24,ram:16,sto:512,sc:14.0,os:"win",price:999,batt:14},
+  {id:"l165",brand:"Microsoft",model:"Surface Laptop Studio i7",cpu:"Intel Core i7-11370H",cpuS:70,gpu:"NVIDIA RTX 3050 Ti",gpuS:45,ram:16,sto:512,sc:14.4,os:"win",price:999,batt:8},
+  {id:"l166",brand:"HP",model:"ZBook Firefly 14 G9 i5",cpu:"Intel Core i5-1245U",cpuS:60,gpu:"Intel Iris Xe",gpuS:22,ram:16,sto:512,sc:14.0,os:"win",price:899,batt:14},
+  {id:"l167",brand:"Dell",model:"Precision 3561 i5-11400H",cpu:"Intel Core i5-11400H",cpuS:64,gpu:"NVIDIA T600 Laptop",gpuS:42,ram:16,sto:512,sc:15.6,os:"win",price:999,batt:8},
+  {id:"l168",brand:"Lenovo",model:"ThinkPad P14s Gen 4 i7",cpu:"Intel Core i7-1355U",cpuS:65,gpu:"Intel Iris Xe",gpuS:22,ram:32,sto:512,sc:14.0,os:"win",price:999,batt:12},
+  {id:"l169",brand:"ASUS",model:"ProArt Studiobook 13 OLED i7",cpu:"Intel Core i7-1360P",cpuS:68,gpu:"Intel Iris Xe",gpuS:24,ram:16,sto:512,sc:13.3,os:"win",price:949,batt:12},
+  {id:"l170",brand:"Acer",model:"Swift X 16 RTX 2050",cpu:"AMD Ryzen 7 6800U",cpuS:72,gpu:"NVIDIA RTX 2050",gpuS:38,ram:16,sto:512,sc:16.0,os:"win",price:849,batt:11},
+  {id:"l171",brand:"HP",model:"Spectre x360 16 Ultra 7",cpu:"Intel Core Ultra 7 155H",cpuS:80,gpu:"Intel Arc iGPU",gpuS:40,ram:16,sto:1024,sc:16.0,os:"win",price:1399,batt:12},
+  {id:"l172",brand:"Dell",model:"XPS 15 9520 i7-12700H RTX 3050",cpu:"Intel Core i7-12700H",cpuS:78,gpu:"NVIDIA RTX 3050 Ti",gpuS:45,ram:16,sto:512,sc:15.6,os:"win",price:1199,batt:7},
+  {id:"l173",brand:"Lenovo",model:"Legion 5i Gen 8 RTX 4060",cpu:"Intel Core i7-13620H",cpuS:77,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:512,sc:15.6,os:"win",price:1099,batt:6},
+  {id:"l174",brand:"ASUS",model:"ROG Strix G15 RTX 4060",cpu:"AMD Ryzen 7 7745HX",cpuS:86,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:512,sc:15.6,os:"win",price:1099,batt:5},
+  {id:"l175",brand:"Acer",model:"Predator Helios 16 RTX 4060",cpu:"Intel Core i7-13700HX",cpuS:82,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:512,sc:16.0,os:"win",price:1099,batt:6},
+  {id:"l176",brand:"MSI",model:"Raider GE66 RTX 3070",cpu:"Intel Core i7-11800H",cpuS:72,gpu:"NVIDIA RTX 3070 Laptop",gpuS:72,ram:16,sto:512,sc:15.6,os:"win",price:1199,batt:5},
+  {id:"l177",brand:"HP",model:"Omen 17 RTX 4060",cpu:"Intel Core i9-13900HX",cpuS:92,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:1024,sc:17.3,os:"win",price:1299,batt:5},
+  {id:"l178",brand:"Lenovo",model:"Legion 5 Pro RTX 4060",cpu:"AMD Ryzen 7 7745HX",cpuS:86,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:512,sc:16.0,os:"win",price:1299,batt:6},
+  {id:"l179",brand:"Dell",model:"G16 7630 RTX 4060",cpu:"Intel Core i7-13650HX",cpuS:80,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:512,sc:16.0,os:"win",price:1099,batt:6},
+  {id:"l180",brand:"MSI",model:"Vector GP66 RTX 3070 Ti",cpu:"Intel Core i7-12700H",cpuS:78,gpu:"NVIDIA RTX 3070 Ti Laptop",gpuS:76,ram:16,sto:1024,sc:15.6,os:"win",price:1299,batt:5},
+  {id:"l181",brand:"Razer",model:"Blade 15 RTX 4060",cpu:"Intel Core i7-13800H",cpuS:84,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:1024,sc:15.6,os:"win",price:1499,batt:7},
+  {id:"l182",brand:"ASUS",model:"ROG Zephyrus M16 RTX 4070",cpu:"Intel Core i9-13900H",cpuS:85,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:16,sto:1024,sc:16.0,os:"win",price:1499,batt:7},
+  {id:"l183",brand:"Lenovo",model:"Legion 7 Gen 8 RTX 4070",cpu:"AMD Ryzen 9 7945HX",cpuS:88,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:16,sto:1024,sc:16.0,os:"win",price:1499,batt:6},
+  {id:"l184",brand:"HP",model:"Omen 16 RTX 4070",cpu:"Intel Core i9-13900HX",cpuS:92,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:16,sto:1024,sc:16.1,os:"win",price:1499,batt:6},
+  {id:"l185",brand:"Acer",model:"Predator Helios Neo 18 RTX 4060",cpu:"Intel Core i9-13900HX",cpuS:92,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:512,sc:18.0,os:"win",price:1299,batt:5},
+  {id:"l186",brand:"MSI",model:"Katana GF76 RTX 3070",cpu:"Intel Core i7-12700H",cpuS:78,gpu:"NVIDIA RTX 3070 Laptop",gpuS:72,ram:16,sto:512,sc:17.3,os:"win",price:1099,batt:5},
+  {id:"l187",brand:"ASUS",model:"TUF Gaming A17 RTX 4070",cpu:"AMD Ryzen 9 7940HS",cpuS:88,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:16,sto:512,sc:17.3,os:"win",price:1299,batt:6},
+  {id:"l188",brand:"Dell",model:"Alienware x14 R2 RTX 4060",cpu:"Intel Core i7-13620H",cpuS:77,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:512,sc:14.0,os:"win",price:1299,batt:6},
+  {id:"l189",brand:"Lenovo",model:"Legion Pro 5i Gen 8 RTX 4060",cpu:"Intel Core i9-13900HX",cpuS:92,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:512,sc:16.0,os:"win",price:1199,batt:6},
+  {id:"l190",brand:"HP",model:"Victus 16 RTX 4060",cpu:"Intel Core i7-13700HX",cpuS:82,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:512,sc:16.1,os:"win",price:1099,batt:6},
+  {id:"l191",brand:"Apple",model:"MacBook Pro 14 M3 Pro 11C",cpu:"Apple M3 Pro 11-core",cpuS:95,gpu:"Apple M3 Pro GPU 14-core",gpuS:68,ram:18,sto:512,sc:14.2,os:"mac",price:1999,batt:18},
+  {id:"l192",brand:"Lenovo",model:"ThinkPad T14s Gen 5 Ultra 7",cpu:"Intel Core Ultra 7 155U",cpuS:72,gpu:"Intel Arc iGPU",gpuS:38,ram:32,sto:512,sc:14.0,os:"win",price:1299,batt:14},
+  {id:"l193",brand:"HP",model:"EliteBook 860 G10 i7",cpu:"Intel Core i7-1355U",cpuS:65,gpu:"Intel Iris Xe",gpuS:22,ram:32,sto:512,sc:16.0,os:"win",price:1299,batt:13},
+  {id:"l194",brand:"Dell",model:"Latitude 7440 Ultra 7",cpu:"Intel Core Ultra 7 165U",cpuS:70,gpu:"Intel Arc iGPU",gpuS:36,ram:16,sto:512,sc:14.0,os:"win",price:1349,batt:14},
+  {id:"l195",brand:"Lenovo",model:"ThinkPad X13 Gen 5 Ultra 7",cpu:"Intel Core Ultra 7 155U",cpuS:72,gpu:"Intel Arc iGPU",gpuS:38,ram:16,sto:512,sc:13.3,os:"win",price:1299,batt:14},
+  {id:"l196",brand:"ASUS",model:"ZenBook Pro 15 OLED RTX 3050",cpu:"Intel Core i7-12700H",cpuS:78,gpu:"NVIDIA RTX 3050 Ti",gpuS:45,ram:16,sto:512,sc:15.6,os:"win",price:1199,batt:8},
+  {id:"l197",brand:"Samsung",model:"Galaxy Book3 360 16",cpu:"Intel Core i7-1360P",cpuS:68,gpu:"Intel Iris Xe",gpuS:24,ram:16,sto:512,sc:16.0,os:"win",price:1199,batt:12},
+  {id:"l198",brand:"LG",model:"Gram 15 i7-1360P",cpu:"Intel Core i7-1360P",cpuS:68,gpu:"Intel Iris Xe",gpuS:24,ram:16,sto:512,sc:15.6,os:"win",price:1099,batt:17},
+  {id:"l199",brand:"Microsoft",model:"Surface Laptop 5 i7 15",cpu:"Intel Core i7-1255U",cpuS:66,gpu:"Intel Iris Xe",gpuS:24,ram:16,sto:512,sc:15.0,os:"win",price:1499,batt:15},
+  {id:"l200",brand:"HP",model:"Spectre x360 14 i7-1365U",cpu:"Intel Core i7-1365U",cpuS:66,gpu:"Intel Iris Xe",gpuS:24,ram:16,sto:512,sc:14.0,os:"win",price:1499,batt:14},
+  {id:"l201",brand:"Dell",model:"XPS 13 Plus 9320 i7",cpu:"Intel Core i7-1260P",cpuS:68,gpu:"Intel Iris Xe",gpuS:24,ram:16,sto:512,sc:13.4,os:"win",price:1299,batt:11},
+  {id:"l202",brand:"ASUS",model:"Zenbook S 13 OLED Ultra 5",cpu:"Intel Core Ultra 5 125U",cpuS:65,gpu:"Intel Arc iGPU",gpuS:35,ram:16,sto:512,sc:13.3,os:"win",price:1099,batt:14},
+  {id:"l203",brand:"Lenovo",model:"Yoga 9i 14 Ultra 5 125H",cpu:"Intel Core Ultra 5 125H",cpuS:72,gpu:"Intel Arc iGPU",gpuS:40,ram:16,sto:512,sc:14.0,os:"win",price:1199,batt:14},
+  {id:"l204",brand:"Acer",model:"Swift X 14 RTX 3050",cpu:"Intel Core i7-13700H",cpuS:78,gpu:"NVIDIA RTX 3050",gpuS:40,ram:16,sto:512,sc:14.0,os:"win",price:1099,batt:8},
+  {id:"l205",brand:"HP",model:"Envy x360 15 RTX 3050",cpu:"Intel Core i5-12500H",cpuS:70,gpu:"NVIDIA RTX 3050",gpuS:40,ram:16,sto:512,sc:15.6,os:"win",price:1099,batt:8},
+  {id:"l206",brand:"ASUS",model:"Vivobook Pro 15X OLED RTX 3050 Ti",cpu:"AMD Ryzen 9 5900HX",cpuS:80,gpu:"NVIDIA RTX 3050 Ti",gpuS:45,ram:16,sto:512,sc:15.6,os:"win",price:1099,batt:7},
+  {id:"l207",brand:"Lenovo",model:"Legion 5 Gen 8 RTX 3060",cpu:"AMD Ryzen 7 6800H",cpuS:78,gpu:"NVIDIA RTX 3060",gpuS:58,ram:16,sto:512,sc:15.6,os:"win",price:1099,batt:6},
+  {id:"l208",brand:"MSI",model:"GP66 Leopard RTX 3070",cpu:"Intel Core i7-11800H",cpuS:72,gpu:"NVIDIA RTX 3070 Laptop",gpuS:72,ram:16,sto:512,sc:15.6,os:"win",price:1099,batt:5},
+  {id:"l209",brand:"Acer",model:"Nitro 5 AN515 RTX 3070",cpu:"Intel Core i7-11800H",cpuS:72,gpu:"NVIDIA RTX 3070 Laptop",gpuS:72,ram:16,sto:512,sc:15.6,os:"win",price:1099,batt:6},
+  {id:"l210",brand:"Dell",model:"G15 5530 RTX 4060 i9",cpu:"Intel Core i9-13900HX",cpuS:92,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:32,sto:1024,sc:15.6,os:"win",price:1299,batt:6},
+  {id:"l211",brand:"Framework",model:"Framework 13 AMD Ryzen 7 7840U",cpu:"AMD Ryzen 7 7840U",cpuS:82,gpu:"AMD Radeon 780M",gpuS:32,ram:16,sto:512,sc:13.5,os:"win",price:1049,batt:8},
+  {id:"l212",brand:"Framework",model:"Framework 16 Ryzen 7 7745HX",cpu:"AMD Ryzen 7 7745HX",cpuS:86,gpu:"AMD Radeon RX 7700S",gpuS:68,ram:16,sto:1024,sc:16.0,os:"win",price:1399,batt:7},
+  {id:"l213",brand:"Gigabyte",model:"Aero 15 OLED RTX 3070 Ti",cpu:"Intel Core i7-12700H",cpuS:78,gpu:"NVIDIA RTX 3070 Ti Laptop",gpuS:76,ram:16,sto:1024,sc:15.6,os:"win",price:1399,batt:6},
+  {id:"l214",brand:"Gigabyte",model:"G5 KF RTX 4060",cpu:"Intel Core i5-12500H",cpuS:70,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:512,sc:15.6,os:"win",price:1099,batt:5},
+  {id:"l215",brand:"HP",model:"Zbook Fury 16 G10 RTX A1000",cpu:"Intel Core i7-13700HX",cpuS:82,gpu:"NVIDIA RTX A1000 Laptop",gpuS:60,ram:32,sto:512,sc:16.0,os:"win",price:1499,batt:8},
+  {id:"l216",brand:"Lenovo",model:"ThinkPad P1 Gen 6 RTX A500",cpu:"Intel Core i7-13700H",cpuS:78,gpu:"NVIDIA RTX A500 Laptop",gpuS:45,ram:16,sto:512,sc:16.0,os:"win",price:1499,batt:10},
+  {id:"l217",brand:"ASUS",model:"ProArt Studiobook 16 RTX 4060",cpu:"Intel Core i9-13980HX",cpuS:94,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:32,sto:1024,sc:16.0,os:"win",price:1399,batt:7},
+  {id:"l218",brand:"Lenovo",model:"IdeaPad Gaming 3 Gen 7 RTX 3060",cpu:"AMD Ryzen 5 6600H",cpuS:72,gpu:"NVIDIA RTX 3060",gpuS:58,ram:16,sto:512,sc:15.6,os:"win",price:1099,batt:6},
+  {id:"l219",brand:"MSI",model:"Pulse GL76 RTX 3060",cpu:"Intel Core i7-12700H",cpuS:78,gpu:"NVIDIA RTX 3060",gpuS:58,ram:16,sto:512,sc:17.3,os:"win",price:1099,batt:5},
+  {id:"l220",brand:"HP",model:"Omen 16 RTX 3060",cpu:"AMD Ryzen 5 6600H",cpuS:72,gpu:"NVIDIA RTX 3060",gpuS:58,ram:16,sto:512,sc:16.1,os:"win",price:1099,batt:6},
+  {id:"l221",brand:"Acer",model:"Predator Triton 500 SE RTX 3080",cpu:"Intel Core i7-11800H",cpuS:72,gpu:"NVIDIA RTX 3080 Laptop",gpuS:80,ram:16,sto:1024,sc:16.0,os:"win",price:1799,batt:6},
+  {id:"l222",brand:"Dell",model:"XPS 17 9730 RTX 4060",cpu:"Intel Core i9-13900H",cpuS:85,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:1024,sc:17.0,os:"win",price:1799,batt:8},
+  {id:"l223",brand:"ASUS",model:"ROG Flow Z13 RTX 4070",cpu:"Intel Core i9-13900H",cpuS:85,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:16,sto:512,sc:13.4,os:"win",price:1799,batt:6},
+  {id:"l224",brand:"Lenovo",model:"Legion 7i RTX 4080",cpu:"Intel Core i9-13900HX",cpuS:92,gpu:"NVIDIA RTX 4080 Laptop",gpuS:85,ram:16,sto:1024,sc:16.0,os:"win",price:2299,batt:5},
+  {id:"l225",brand:"MSI",model:"Raider GE78 HX RTX 4080",cpu:"Intel Core i9-13950HX",cpuS:92,gpu:"NVIDIA RTX 4080 Laptop",gpuS:85,ram:32,sto:2048,sc:17.0,os:"win",price:2299,batt:5},
+  {id:"l226",brand:"HP",model:"Omen Transcend 14 RTX 4060",cpu:"Intel Core Ultra 7 155H",cpuS:80,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:512,sc:14.0,os:"win",price:1599,batt:7},
+  {id:"l227",brand:"Dell",model:"Alienware x16 R1 RTX 4070",cpu:"Intel Core i9-13980HX",cpuS:94,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:16,sto:1024,sc:16.0,os:"win",price:1999,batt:5},
+  {id:"l228",brand:"Razer",model:"Blade 14 2024 RTX 4070",cpu:"AMD Ryzen 9 8945HX",cpuS:91,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:32,sto:1024,sc:14.0,os:"win",price:2199,batt:8},
+  {id:"l229",brand:"ASUS",model:"ROG Zephyrus Duo 16 RTX 4080",cpu:"AMD Ryzen 9 6900HX",cpuS:82,gpu:"NVIDIA RTX 4080 Laptop",gpuS:85,ram:32,sto:1024,sc:16.0,os:"win",price:2499,batt:5},
+  {id:"l230",brand:"Lenovo",model:"Legion Pro 5 Gen 9 RTX 4070",cpu:"AMD Ryzen 7 7745HX",cpuS:86,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:32,sto:1024,sc:16.0,os:"win",price:1699,batt:6},
+  {id:"l231",brand:"HP",model:"ZBook Studio G10 RTX 4060",cpu:"Intel Core i9-13900H",cpuS:85,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:32,sto:1024,sc:16.0,os:"win",price:1799,batt:8},
+  {id:"l232",brand:"Dell",model:"Precision 5570 RTX A2000",cpu:"Intel Core i7-12700H",cpuS:78,gpu:"NVIDIA RTX A2000 Laptop",gpuS:58,ram:16,sto:512,sc:15.6,os:"win",price:1899,batt:9},
+  {id:"l233",brand:"Lenovo",model:"ThinkPad P16s Gen 2 RTX A500",cpu:"AMD Ryzen 7 Pro 7840U",cpuS:82,gpu:"NVIDIA RTX A500 Laptop",gpuS:45,ram:32,sto:1024,sc:16.0,os:"win",price:1699,batt:11},
+  {id:"l234",brand:"ASUS",model:"ProArt Studiobook 14 RTX 4060",cpu:"Intel Core Ultra 9 185H",cpuS:87,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:32,sto:512,sc:14.5,os:"win",price:1799,batt:9},
+  {id:"l235",brand:"Gigabyte",model:"Aero 17 HDR RTX 3080 Ti",cpu:"Intel Core i9-12900H",cpuS:82,gpu:"NVIDIA RTX 3080 Ti Laptop",gpuS:80,ram:32,sto:1024,sc:17.3,os:"win",price:2299,batt:5},
+  {id:"l236",brand:"MSI",model:"Creator M16 RTX 4070",cpu:"Intel Core i9-13900H",cpuS:85,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:32,sto:1024,sc:16.0,os:"win",price:1999,batt:7},
+  {id:"l237",brand:"HP",model:"ZBook Fury 16 G10 RTX 4070",cpu:"Intel Core i9-13900HX",cpuS:92,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:32,sto:1024,sc:16.0,os:"win",price:2299,batt:7},
+  {id:"l238",brand:"Acer",model:"ConceptD 5 RTX 3080",cpu:"Intel Core i7-11800H",cpuS:72,gpu:"NVIDIA RTX 3080 Laptop",gpuS:80,ram:32,sto:1024,sc:15.6,os:"win",price:1999,batt:6},
+  {id:"l239",brand:"Dell",model:"Alienware m15 R7 RTX 3080 Ti",cpu:"AMD Ryzen 9 6900HX",cpuS:82,gpu:"NVIDIA RTX 3080 Ti Laptop",gpuS:80,ram:16,sto:1024,sc:15.6,os:"win",price:1999,batt:5},
+  {id:"l240",brand:"Lenovo",model:"Legion Slim 5i RTX 4060",cpu:"Intel Core Ultra 7 155H",cpuS:80,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:16,sto:1024,sc:16.0,os:"win",price:1599,batt:7},
+  {id:"l241",brand:"HP",model:"Omen 16 RTX 4070 Ultra 7",cpu:"Intel Core Ultra 7 155HX",cpuS:90,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:16,sto:1024,sc:16.1,os:"win",price:1699,batt:6},
+  {id:"l242",brand:"ASUS",model:"ROG Zephyrus G14 2024 RTX 4060",cpu:"AMD Ryzen AI 9 HX 370",cpuS:91,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:32,sto:1024,sc:14.0,os:"win",price:1599,batt:9},
+  {id:"l243",brand:"Samsung",model:"Galaxy Book4 Pro 360 14",cpu:"Intel Core Ultra 7 155H",cpuS:80,gpu:"Intel Arc iGPU",gpuS:40,ram:16,sto:1024,sc:14.0,os:"win",price:1699,batt:14},
+  {id:"l244",brand:"Microsoft",model:"Surface Laptop Studio 2 i7 RTX 4050",cpu:"Intel Core i7-13700H",cpuS:78,gpu:"NVIDIA RTX 4050 Laptop",gpuS:55,ram:16,sto:512,sc:14.4,os:"win",price:1799,batt:8},
+  {id:"l245",brand:"Lenovo",model:"Yoga Slim 7x Snapdragon X Elite",cpu:"Snapdragon X Elite",cpuS:75,gpu:"Qualcomm Adreno X1-85",gpuS:42,ram:32,sto:1024,sc:14.5,os:"win",price:1499,batt:20},
+  {id:"l246",brand:"Apple",model:"MacBook Air 15 M3",cpu:"Apple M3 8-core",cpuS:90,gpu:"Apple M3 GPU 10-core",gpuS:55,ram:16,sto:512,sc:15.3,os:"mac",price:1499,batt:18},
+  {id:"l247",brand:"Apple",model:"MacBook Pro 14 M3 16GB",cpu:"Apple M3 8-core",cpuS:90,gpu:"Apple M3 GPU 10-core",gpuS:55,ram:16,sto:512,sc:14.2,os:"mac",price:1799,batt:18},
+  {id:"l248",brand:"Apple",model:"MacBook Pro 16 M3",cpu:"Apple M3 8-core",cpuS:90,gpu:"Apple M3 GPU 10-core",gpuS:55,ram:18,sto:512,sc:16.2,os:"mac",price:2499,batt:18},
+  {id:"l249",brand:"LG",model:"Gram Pro 16 Ultra 7 155H",cpu:"Intel Core Ultra 7 155H",cpuS:80,gpu:"Intel Arc iGPU",gpuS:40,ram:32,sto:1024,sc:16.0,os:"win",price:1799,batt:17},
+  {id:"l250",brand:"Dell",model:"XPS 16 9640 RTX 4060",cpu:"Intel Core Ultra 9 185H",cpuS:87,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:32,sto:1024,sc:16.3,os:"win",price:1999,batt:8},
+  {id:"l251",brand:"Apple",model:"MacBook Pro 14 M3 Max 36GB",cpu:"Apple M3 Max 14-core",cpuS:98,gpu:"Apple M3 Max GPU 30-core",gpuS:86,ram:36,sto:1024,sc:14.2,os:"mac",price:3199,batt:18},
+  {id:"l252",brand:"Apple",model:"MacBook Pro 16 M3 Max 64GB",cpu:"Apple M3 Max 16-core",cpuS:98,gpu:"Apple M3 Max GPU 40-core",gpuS:88,ram:64,sto:1024,sc:16.2,os:"mac",price:3999,batt:18},
+  {id:"l253",brand:"Apple",model:"MacBook Pro 14 M4 Max 128GB",cpu:"Apple M4 Max 16-core",cpuS:99,gpu:"Apple M4 Max GPU 40-core",gpuS:92,ram:128,sto:1024,sc:14.2,os:"mac",price:5499,batt:18},
+  {id:"l254",brand:"ASUS",model:"ROG Strix SCAR 18 RTX 4090 i9",cpu:"Intel Core i9-14900HX",cpuS:94,gpu:"NVIDIA RTX 4090 Laptop",gpuS:92,ram:64,sto:4096,sc:18.0,os:"win",price:3999,batt:4},
+  {id:"l255",brand:"Dell",model:"Alienware Area 51m RTX 4090",cpu:"Intel Core i9-14900HX",cpuS:94,gpu:"NVIDIA RTX 4090 Laptop",gpuS:92,ram:64,sto:4096,sc:18.0,os:"win",price:4499,batt:3},
+  {id:"l256",brand:"MSI",model:"Titan GT77 HX RTX 4090",cpu:"Intel Core i9-13980HX",cpuS:94,gpu:"NVIDIA RTX 4090 Laptop",gpuS:92,ram:128,sto:4096,sc:17.3,os:"win",price:4499,batt:3},
+  {id:"l257",brand:"Lenovo",model:"Legion Pro 9i RTX 4090",cpu:"Intel Core i9-14900HX",cpuS:94,gpu:"NVIDIA RTX 4090 Laptop",gpuS:92,ram:32,sto:2048,sc:16.0,os:"win",price:3499,batt:4},
+  {id:"l258",brand:"HP",model:"Omen 17 RTX 4090",cpu:"Intel Core i9-13900HX",cpuS:92,gpu:"NVIDIA RTX 4090 Laptop",gpuS:92,ram:32,sto:2048,sc:17.3,os:"win",price:2999,batt:4},
+  {id:"l259",brand:"ASUS",model:"ProArt Studiobook Pro 16 RTX 5000 Ada",cpu:"Intel Core i9-13980HX",cpuS:94,gpu:"NVIDIA RTX 5000 Ada Laptop",gpuS:80,ram:64,sto:4096,sc:16.0,os:"win",price:4999,batt:6},
+  {id:"l260",brand:"Dell",model:"Precision 7780 RTX 5000 Ada",cpu:"Intel Core i9-13950HX",cpuS:92,gpu:"NVIDIA RTX 5000 Ada Laptop",gpuS:80,ram:64,sto:2048,sc:17.3,os:"win",price:4999,batt:6},
+  {id:"l261",brand:"HP",model:"ZBook Studio G10 RTX 4080",cpu:"Intel Core i9-13900H",cpuS:85,gpu:"NVIDIA RTX 4080 Laptop",gpuS:85,ram:64,sto:2048,sc:16.0,os:"win",price:3299,batt:7},
+  {id:"l262",brand:"Lenovo",model:"ThinkPad P16 Gen 2 RTX 4000 Ada",cpu:"Intel Core i9-13980HX",cpuS:94,gpu:"NVIDIA RTX 4000 Ada Laptop",gpuS:74,ram:64,sto:2048,sc:16.0,os:"win",price:3499,batt:7},
+  {id:"l263",brand:"Gigabyte",model:"Aorus 17X RTX 4090",cpu:"Intel Core i9-13900HX",cpuS:92,gpu:"NVIDIA RTX 4090 Laptop",gpuS:92,ram:32,sto:2048,sc:17.3,os:"win",price:2999,batt:4},
+  {id:"l264",brand:"Acer",model:"Predator Helios 18 RTX 4090",cpu:"Intel Core i9-14900HX",cpuS:94,gpu:"NVIDIA RTX 4090 Laptop",gpuS:92,ram:32,sto:2048,sc:18.0,os:"win",price:2999,batt:4},
+  {id:"l265",brand:"Razer",model:"Blade 16 2024 RTX 4090",cpu:"Intel Core i9-14900HX",cpuS:94,gpu:"NVIDIA RTX 4090 Laptop",gpuS:92,ram:32,sto:2048,sc:16.0,os:"win",price:3999,batt:4},
+  {id:"l266",brand:"MSI",model:"CreatorPro X17 RTX A5500",cpu:"Intel Core i9-12900HX",cpuS:86,gpu:"NVIDIA RTX A5500 Laptop",gpuS:84,ram:64,sto:4096,sc:17.3,os:"win",price:3999,batt:5},
+  {id:"l267",brand:"HP",model:"ZBook Fury 17 G10 RTX 5000 Ada",cpu:"Intel Core i9-13950HX",cpuS:92,gpu:"NVIDIA RTX 5000 Ada Laptop",gpuS:80,ram:128,sto:4096,sc:17.3,os:"win",price:4999,batt:6},
+  {id:"l268",brand:"Dell",model:"Alienware m18 R2 RTX 4090",cpu:"Intel Core i9-14900HX",cpuS:94,gpu:"NVIDIA RTX 4090 Laptop",gpuS:92,ram:64,sto:4096,sc:18.0,os:"win",price:3999,batt:3},
+  {id:"l269",brand:"ASUS",model:"ROG Strix Scar 17 SE RTX 3080 Ti",cpu:"Intel Core i9-12950HX",cpuS:86,gpu:"NVIDIA RTX 3080 Ti Laptop",gpuS:80,ram:32,sto:2048,sc:17.3,os:"win",price:2699,batt:4},
+  {id:"l270",brand:"Lenovo",model:"Legion Pro 7i Gen 9 RTX 4080",cpu:"Intel Core i9-14900HX",cpuS:94,gpu:"NVIDIA RTX 4080 Laptop",gpuS:85,ram:32,sto:2048,sc:16.0,os:"win",price:2699,batt:5},
+  // ── More budget ($300–$600) ────────────────────────────────────────
+  {id:"l271",brand:"Acer",model:"Aspire 3 A315 Ryzen 5 3500U",cpu:"AMD Ryzen 5 3500U",cpuS:48,gpu:"AMD Radeon Vega 8",gpuS:18,ram:8,sto:256,sc:15.6,os:"win",price:399,batt:7},
+  {id:"l272",brand:"HP",model:"15-db1xxx Ryzen 5 3500U",cpu:"AMD Ryzen 5 3500U",cpuS:48,gpu:"AMD Radeon Vega 8",gpuS:18,ram:8,sto:256,sc:15.6,os:"win",price:419,batt:7},
+  {id:"l273",brand:"Lenovo",model:"IdeaPad 3 Ryzen 3 5300U",cpu:"AMD Ryzen 3 5300U",cpuS:48,gpu:"AMD Radeon iGPU",gpuS:18,ram:8,sto:256,sc:15.6,os:"win",price:379,batt:8},
+  {id:"l274",brand:"ASUS",model:"Vivobook 14 X415 i3-1115G4",cpu:"Intel Core i3-1115G4",cpuS:38,gpu:"Intel UHD",gpuS:12,ram:8,sto:256,sc:14.0,os:"win",price:359,batt:8},
+  {id:"l275",brand:"Dell",model:"Inspiron 15 3511 i3-10110U",cpu:"Intel Core i3-10110U",cpuS:32,gpu:"Intel UHD",gpuS:10,ram:8,sto:256,sc:15.6,os:"win",price:349,batt:7},
+  {id:"l276",brand:"HP",model:"Laptop 14 i3-1115G4",cpu:"Intel Core i3-1115G4",cpuS:38,gpu:"Intel UHD",gpuS:12,ram:8,sto:256,sc:14.0,os:"win",price:329,batt:9},
+  {id:"l277",brand:"Lenovo",model:"IdeaPad 1 11 Intel Celeron N4020",cpu:"Intel Celeron N4020",cpuS:16,gpu:"Intel UHD 600",gpuS:8,ram:4,sto:64,sc:11.6,os:"win",price:259,batt:10},
+  {id:"l278",brand:"Acer",model:"Aspire 1 A115 N4500",cpu:"Intel Celeron N4500",cpuS:20,gpu:"Intel UHD 600",gpuS:8,ram:4,sto:128,sc:15.6,os:"win",price:279,batt:9},
+  {id:"l279",brand:"ASUS",model:"Chromebook C523 Pentium Silver",cpu:"Intel Pentium Silver N5000",cpuS:18,gpu:"Intel UHD 605",gpuS:8,ram:4,sto:64,sc:15.6,os:"chr",price:299,batt:12},
+  {id:"l280",brand:"HP",model:"Chromebook x360 14b i3-1115G4",cpu:"Intel Core i3-1115G4",cpuS:38,gpu:"Intel UHD",gpuS:12,ram:8,sto:128,sc:14.0,os:"chr",price:449,batt:13},
+  {id:"l281",brand:"Samsung",model:"Chromebook 4+ Celeron N4000",cpu:"Intel Celeron N4000",cpuS:14,gpu:"Intel UHD 600",gpuS:8,ram:4,sto:32,sc:15.6,os:"chr",price:299,batt:12},
+  {id:"l282",brand:"Lenovo",model:"Chromebook Flex 5 i3-10110U",cpu:"Intel Core i3-10110U",cpuS:32,gpu:"Intel UHD",gpuS:10,ram:8,sto:128,sc:13.3,os:"chr",price:399,batt:12},
+  {id:"l283",brand:"Dell",model:"Chromebook 3110 Celeron N4500",cpu:"Intel Celeron N4500",cpuS:20,gpu:"Intel UHD 600",gpuS:8,ram:4,sto:32,sc:11.6,os:"chr",price:299,batt:14},
+  {id:"l284",brand:"HP",model:"Chromebook 14a N4020",cpu:"Intel Celeron N4020",cpuS:16,gpu:"Intel UHD 600",gpuS:8,ram:4,sto:32,sc:14.0,os:"chr",price:279,batt:13},
+  {id:"l285",brand:"Acer",model:"Aspire 5 Slim A515 i3-1215U",cpu:"Intel Core i3-1215U",cpuS:42,gpu:"Intel UHD",gpuS:12,ram:8,sto:256,sc:15.6,os:"win",price:399,batt:8},
+  {id:"l286",brand:"Lenovo",model:"IdeaPad Flex 5 14 Ryzen 5 5500U",cpu:"AMD Ryzen 5 5500U",cpuS:62,gpu:"AMD Radeon iGPU",gpuS:22,ram:8,sto:256,sc:14.0,os:"win",price:549,batt:10},
+  {id:"l287",brand:"HP",model:"Envy x360 13 Ryzen 5 5600U",cpu:"AMD Ryzen 5 5600U",cpuS:64,gpu:"AMD Radeon iGPU",gpuS:22,ram:8,sto:256,sc:13.3,os:"win",price:599,batt:12},
+  {id:"l288",brand:"ASUS",model:"ZenBook 13 UX325 i5-1135G7",cpu:"Intel Core i5-1135G7",cpuS:52,gpu:"Intel Iris Xe",gpuS:20,ram:8,sto:512,sc:13.3,os:"win",price:599,batt:14},
+  {id:"l289",brand:"Dell",model:"Inspiron 14 5410 i5-1155G7",cpu:"Intel Core i5-1155G7",cpuS:55,gpu:"Intel Iris Xe",gpuS:20,ram:8,sto:512,sc:14.0,os:"win",price:579,batt:9},
+  {id:"l290",brand:"Acer",model:"Swift 3 SF314 Ryzen 5 5500U",cpu:"AMD Ryzen 5 5500U",cpuS:62,gpu:"AMD Radeon iGPU",gpuS:22,ram:8,sto:512,sc:14.0,os:"win",price:569,batt:11},
+  // ── More mid-range ($600–$1000) ───────────────────────────────────
+  {id:"l291",brand:"Lenovo",model:"ThinkPad E15 Gen 4 i5-1235U",cpu:"Intel Core i5-1235U",cpuS:58,gpu:"Intel Iris Xe",gpuS:20,ram:16,sto:512,sc:15.6,os:"win",price:749,batt:10},
+  {id:"l292",brand:"HP",model:"ZBook Firefly 14 G8 i7-1165G7",cpu:"Intel Core i7-1165G7",cpuS:60,gpu:"Intel Iris Xe",gpuS:22,ram:16,sto:512,sc:14.0,os:"win",price:799,batt:12},
+  {id:"l293",brand:"Dell",model:"Inspiron 14 7415 2-in-1 Ryzen 5",cpu:"AMD Ryzen 5 5500U",cpuS:62,gpu:"AMD Radeon iGPU",gpuS:22,ram:16,sto:512,sc:14.0,os:"win",price:699,batt:10},
+  {id:"l294",brand:"ASUS",model:"Zenbook Flip 14 UM462 Ryzen 7",cpu:"AMD Ryzen 7 5700U",cpuS:65,gpu:"AMD Radeon iGPU",gpuS:22,ram:16,sto:512,sc:14.0,os:"win",price:799,batt:11},
+  {id:"l295",brand:"Acer",model:"Aspire Vero 15 Ultra 5",cpu:"Intel Core Ultra 5 125U",cpuS:65,gpu:"Intel Arc iGPU",gpuS:35,ram:16,sto:512,sc:15.6,os:"win",price:749,batt:12},
+  {id:"l296",brand:"Lenovo",model:"Yoga 7 16 Ryzen 7 7730U",cpu:"AMD Ryzen 7 7730U",cpuS:72,gpu:"AMD Radeon iGPU",gpuS:22,ram:16,sto:512,sc:16.0,os:"win",price:849,batt:12},
+  {id:"l297",brand:"HP",model:"Envy 14 i7-1195G7",cpu:"Intel Core i7-1195G7",cpuS:62,gpu:"NVIDIA MX450",gpuS:28,ram:16,sto:512,sc:14.0,os:"win",price:849,batt:10},
+  {id:"l298",brand:"Dell",model:"Vostro 14 5415 Ryzen 5 5500U",cpu:"AMD Ryzen 5 5500U",cpuS:62,gpu:"AMD Radeon iGPU",gpuS:22,ram:16,sto:512,sc:14.0,os:"win",price:699,batt:9},
+  {id:"l299",brand:"ASUS",model:"Vivobook 15 OLED M513 Ryzen 7",cpu:"AMD Ryzen 7 5700U",cpuS:65,gpu:"AMD Radeon iGPU",gpuS:22,ram:16,sto:512,sc:15.6,os:"win",price:799,batt:9},
+  {id:"l300",brand:"Acer",model:"Aspire 5 A515 Ultra 7 155H",cpu:"Intel Core Ultra 7 155H",cpuS:80,gpu:"Intel Arc iGPU",gpuS:40,ram:16,sto:512,sc:15.6,os:"win",price:899,batt:11},
+  {id:"l301",brand:"MSI",model:"Modern 15 B12M i5-1235U",cpu:"Intel Core i5-1235U",cpuS:58,gpu:"Intel Iris Xe",gpuS:22,ram:16,sto:512,sc:15.6,os:"win",price:699,batt:8},
+  {id:"l302",brand:"Gigabyte",model:"G5 GD RTX 3050",cpu:"Intel Core i5-11400H",cpuS:64,gpu:"NVIDIA RTX 3050",gpuS:40,ram:16,sto:512,sc:15.6,os:"win",price:849,batt:5},
+  {id:"l303",brand:"Lenovo",model:"Legion 5 Gen 6 RTX 3050 Ti",cpu:"AMD Ryzen 5 5600H",cpuS:66,gpu:"NVIDIA RTX 3050 Ti",gpuS:45,ram:8,sto:512,sc:15.6,os:"win",price:799,batt:6},
+  {id:"l304",brand:"HP",model:"Victus 15 AMD RTX 3050 Ti",cpu:"AMD Ryzen 5 5600H",cpuS:66,gpu:"NVIDIA RTX 3050 Ti",gpuS:45,ram:8,sto:512,sc:15.6,os:"win",price:799,batt:6},
+  {id:"l305",brand:"Dell",model:"G15 5511 RTX 3050 Ti",cpu:"Intel Core i5-11400H",cpuS:64,gpu:"NVIDIA RTX 3050 Ti",gpuS:45,ram:8,sto:512,sc:15.6,os:"win",price:799,batt:6},
+  {id:"l306",brand:"ASUS",model:"TUF Gaming F15 RTX 3050 Ti",cpu:"Intel Core i5-11400H",cpuS:64,gpu:"NVIDIA RTX 3050 Ti",gpuS:45,ram:16,sto:512,sc:15.6,os:"win",price:849,batt:6},
+  {id:"l307",brand:"Acer",model:"Nitro 5 AN515 RTX 3050 Ti",cpu:"AMD Ryzen 5 5600H",cpuS:66,gpu:"NVIDIA RTX 3050 Ti",gpuS:45,ram:8,sto:512,sc:15.6,os:"win",price:799,batt:5},
+  {id:"l308",brand:"MSI",model:"GF65 Thin RTX 3060",cpu:"Intel Core i7-10750H",cpuS:66,gpu:"NVIDIA RTX 3060",gpuS:58,ram:16,sto:512,sc:15.6,os:"win",price:899,batt:5},
+  {id:"l309",brand:"Lenovo",model:"Legion 5 Gen 5 RTX 3060",cpu:"AMD Ryzen 5 5600H",cpuS:66,gpu:"NVIDIA RTX 3060",gpuS:58,ram:16,sto:512,sc:15.6,os:"win",price:949,batt:6},
+  {id:"l310",brand:"Dell",model:"G15 5515 RTX 3060",cpu:"AMD Ryzen 7 5800H",cpuS:76,gpu:"NVIDIA RTX 3060",gpuS:58,ram:16,sto:512,sc:15.6,os:"win",price:999,batt:6},
+  // ── More upper-mid ($1000–$1500) ──────────────────────────────────
+  {id:"l311",brand:"HP",model:"Spectre x360 14 Ultra 7 155H",cpu:"Intel Core Ultra 7 155H",cpuS:80,gpu:"Intel Arc iGPU",gpuS:40,ram:32,sto:1024,sc:14.0,os:"win",price:1499,batt:13},
+  {id:"l312",brand:"Dell",model:"XPS 14 9440 Ultra 5",cpu:"Intel Core Ultra 5 125H",cpuS:72,gpu:"NVIDIA RTX 4050 Laptop",gpuS:55,ram:16,sto:512,sc:14.5,os:"win",price:1299,batt:9},
+  {id:"l313",brand:"Lenovo",model:"ThinkPad X1 Carbon Gen 11 Ultra 7",cpu:"Intel Core Ultra 7 155U",cpuS:72,gpu:"Intel Arc iGPU",gpuS:38,ram:32,sto:1024,sc:14.0,os:"win",price:1499,batt:15},
+  {id:"l314",brand:"ASUS",model:"Zenbook 14X OLED Ultra 9",cpu:"Intel Core Ultra 9 185H",cpuS:87,gpu:"Intel Arc iGPU",gpuS:40,ram:32,sto:1024,sc:14.5,os:"win",price:1399,batt:12},
+  {id:"l315",brand:"Acer",model:"Swift Go 14 Ultra 7 165U",cpu:"Intel Core Ultra 7 165U",cpuS:70,gpu:"Intel Arc iGPU",gpuS:36,ram:16,sto:512,sc:14.0,os:"win",price:1099,batt:14},
+  {id:"l316",brand:"MSI",model:"Summit E16 RTX 3050",cpu:"Intel Core i7-1185G7",cpuS:62,gpu:"NVIDIA RTX 3050",gpuS:40,ram:16,sto:512,sc:16.0,os:"win",price:1099,batt:8},
+  {id:"l317",brand:"Razer",model:"Blade 15 Base RTX 3060",cpu:"Intel Core i7-11800H",cpuS:72,gpu:"NVIDIA RTX 3060",gpuS:58,ram:16,sto:512,sc:15.6,os:"win",price:1499,batt:6},
+  {id:"l318",brand:"Gigabyte",model:"Aero 15 OLED RTX 3060 Ti",cpu:"Intel Core i7-11800H",cpuS:72,gpu:"NVIDIA RTX 3060",gpuS:58,ram:16,sto:512,sc:15.6,os:"win",price:1299,batt:6},
+  {id:"l319",brand:"HP",model:"ZBook Power G10 RTX A1000",cpu:"Intel Core i7-13700H",cpuS:78,gpu:"NVIDIA RTX A1000 Laptop",gpuS:60,ram:16,sto:512,sc:15.6,os:"win",price:1399,batt:9},
+  {id:"l320",brand:"Lenovo",model:"ThinkPad P14s Gen 3 RTX A500",cpu:"AMD Ryzen 7 Pro 6850U",cpuS:70,gpu:"NVIDIA RTX A500 Laptop",gpuS:45,ram:32,sto:1024,sc:14.0,os:"win",price:1399,batt:12},
+  {id:"l321",brand:"Dell",model:"Precision 3571 RTX A2000",cpu:"Intel Core i7-12700H",cpuS:78,gpu:"NVIDIA RTX A2000 Laptop",gpuS:58,ram:32,sto:512,sc:15.6,os:"win",price:1499,batt:9},
+  {id:"l322",brand:"ASUS",model:"ProArt P16 RTX 4060 Ryzen AI",cpu:"AMD Ryzen AI 9 HX 370",cpuS:91,gpu:"NVIDIA RTX 4060 Laptop",gpuS:70,ram:32,sto:1024,sc:16.0,os:"win",price:1499,batt:8},
+  {id:"l323",brand:"Samsung",model:"Galaxy Book4 Ultra RTX 4070",cpu:"Intel Core Ultra 9 185H",cpuS:87,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:32,sto:1024,sc:16.0,os:"win",price:1999,batt:8},
+  {id:"l324",brand:"HP",model:"Envy 16 RTX 4070",cpu:"Intel Core i9-13900H",cpuS:85,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:32,sto:1024,sc:16.0,os:"win",price:1699,batt:7},
+  {id:"l325",brand:"Lenovo",model:"Legion 5i Pro RTX 4070",cpu:"Intel Core i9-13900HX",cpuS:92,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:16,sto:1024,sc:16.0,os:"win",price:1399,batt:6},
+  {id:"l326",brand:"MSI",model:"Titan GT76 RTX 3080",cpu:"Intel Core i9-11900H",cpuS:72,gpu:"NVIDIA RTX 3080 Laptop",gpuS:80,ram:32,sto:1024,sc:17.3,os:"win",price:2499,batt:4},
+  {id:"l327",brand:"Razer",model:"Blade 15 RTX 3080 Ti",cpu:"Intel Core i9-11900H",cpuS:72,gpu:"NVIDIA RTX 3080 Ti Laptop",gpuS:80,ram:16,sto:1024,sc:15.6,os:"win",price:2499,batt:5},
+  {id:"l328",brand:"Dell",model:"Alienware m15 R6 RTX 3070 Ti",cpu:"Intel Core i7-11800H",cpuS:72,gpu:"NVIDIA RTX 3070 Ti Laptop",gpuS:76,ram:16,sto:1024,sc:15.6,os:"win",price:1799,batt:5},
+  {id:"l329",brand:"ASUS",model:"ROG Flow X13 RTX 3050 Ti",cpu:"AMD Ryzen 9 5900HS",cpuS:80,gpu:"NVIDIA RTX 3050 Ti",gpuS:45,ram:16,sto:512,sc:13.4,os:"win",price:1299,batt:9},
+  {id:"l330",brand:"Lenovo",model:"ThinkBook 15p RTX 3050",cpu:"Intel Core i5-11400H",cpuS:64,gpu:"NVIDIA RTX 3050",gpuS:40,ram:16,sto:512,sc:15.6,os:"win",price:1199,batt:7},
+  // ── More high-end ($1500–$2500) ───────────────────────────────────
+  {id:"l331",brand:"HP",model:"Omen 17 RTX 4070 Ti",cpu:"Intel Core i9-13900HX",cpuS:92,gpu:"NVIDIA RTX 4070 Ti Laptop",gpuS:82,ram:32,sto:2048,sc:17.3,os:"win",price:2299,batt:5},
+  {id:"l332",brand:"Lenovo",model:"Legion 9i RTX 4090",cpu:"Intel Core i9-13900HX",cpuS:92,gpu:"NVIDIA RTX 4090 Laptop",gpuS:92,ram:32,sto:2048,sc:16.0,os:"win",price:2999,batt:4},
+  {id:"l333",brand:"ASUS",model:"ROG Strix G17 RTX 4080",cpu:"AMD Ryzen 9 7945HX",cpuS:88,gpu:"NVIDIA RTX 4080 Laptop",gpuS:85,ram:16,sto:1024,sc:17.3,os:"win",price:2099,batt:5},
+  {id:"l334",brand:"Acer",model:"Predator Triton 17X RTX 4080",cpu:"Intel Core i9-13900HX",cpuS:92,gpu:"NVIDIA RTX 4080 Laptop",gpuS:85,ram:32,sto:2048,sc:17.3,os:"win",price:2499,batt:5},
+  {id:"l335",brand:"MSI",model:"Raider GE68 HX RTX 4080",cpu:"Intel Core i9-14900HX",cpuS:94,gpu:"NVIDIA RTX 4080 Laptop",gpuS:85,ram:32,sto:2048,sc:16.0,os:"win",price:2399,batt:5},
+  {id:"l336",brand:"Dell",model:"XPS 17 9720 RTX 3060",cpu:"Intel Core i7-12700H",cpuS:78,gpu:"NVIDIA RTX 3060",gpuS:58,ram:16,sto:512,sc:17.0,os:"win",price:1699,batt:8},
+  {id:"l337",brand:"HP",model:"ZBook Fury 15 G8 RTX A3000",cpu:"Intel Core i7-11800H",cpuS:72,gpu:"NVIDIA RTX A3000 Laptop",gpuS:64,ram:32,sto:512,sc:15.6,os:"win",price:1999,batt:8},
+  {id:"l338",brand:"Lenovo",model:"ThinkPad P15s Gen 2 RTX T500",cpu:"Intel Core i7-1165G7",cpuS:60,gpu:"NVIDIA Quadro T500",gpuS:35,ram:32,sto:512,sc:15.6,os:"win",price:1699,batt:12},
+  {id:"l339",brand:"ASUS",model:"ProArt Studiobook 14 OLED RTX 4070",cpu:"Intel Core Ultra 9 185H",cpuS:87,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:32,sto:1024,sc:14.5,os:"win",price:2099,batt:8},
+  {id:"l340",brand:"Razer",model:"Blade 16 RTX 4070",cpu:"Intel Core i9-13950HX",cpuS:92,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:16,sto:1024,sc:16.0,os:"win",price:2499,batt:6},
+  {id:"l341",brand:"Framework",model:"Framework 16 RTX 7700S",cpu:"AMD Ryzen 9 7940HX",cpuS:88,gpu:"AMD Radeon RX 7700S",gpuS:68,ram:32,sto:1024,sc:16.0,os:"win",price:1799,batt:7},
+  {id:"l342",brand:"Gigabyte",model:"Aero 16 OLED RTX 4070",cpu:"Intel Core i7-13700H",cpuS:78,gpu:"NVIDIA RTX 4070 Laptop",gpuS:78,ram:16,sto:1024,sc:16.0,os:"win",price:1799,batt:6},
+  {id:"l343",brand:"Apple",model:"MacBook Pro 16 M4 Pro",cpu:"Apple M4 Pro 14-core",cpuS:99,gpu:"Apple M4 Pro GPU 24-core",gpuS:85,ram:24,sto:512,sc:16.2,os:"mac",price:2499,batt:20},
+  {id:"l344",brand:"Apple",model:"MacBook Pro 14 M4",cpu:"Apple M4 10-core",cpuS:96,gpu:"Apple M4 GPU 10-core",gpuS:58,ram:16,sto:512,sc:14.2,os:"mac",price:1599,batt:22},
+  {id:"l345",brand:"Apple",model:"MacBook Air 15 M3 16GB",cpu:"Apple M3 8-core",cpuS:90,gpu:"Apple M3 GPU 10-core",gpuS:55,ram:16,sto:512,sc:15.3,os:"mac",price:1499,batt:18},
+  {id:"l346",brand:"HP",model:"Spectre x360 16 Ultra 9",cpu:"Intel Core Ultra 9 185H",cpuS:87,gpu:"Intel Arc iGPU",gpuS:40,ram:32,sto:2048,sc:16.0,os:"win",price:1799,batt:13},
+  {id:"l347",brand:"Dell",model:"Latitude 9440 Ultra 7",cpu:"Intel Core Ultra 7 165U",cpuS:70,gpu:"Intel Arc iGPU",gpuS:36,ram:32,sto:1024,sc:14.0,os:"win",price:1999,batt:14},
+  {id:"l348",brand:"Lenovo",model:"ThinkPad X1 Extreme Gen 5 RTX 3060",cpu:"Intel Core i9-12900H",cpuS:82,gpu:"NVIDIA RTX 3060",gpuS:58,ram:32,sto:1024,sc:16.0,os:"win",price:2199,batt:8},
+  {id:"l349",brand:"ASUS",model:"ROG Zephyrus S17 RTX 3080",cpu:"Intel Core i9-11900H",cpuS:72,gpu:"NVIDIA RTX 3080 Laptop",gpuS:80,ram:32,sto:1024,sc:17.3,os:"win",price:1999,batt:5},
+  {id:"l350",brand:"MSI",model:"WS76 RTX A3000",cpu:"Intel Core i7-11800H",cpuS:72,gpu:"NVIDIA RTX A3000 Laptop",gpuS:64,ram:32,sto:1024,sc:17.3,os:"win",price:2099,batt:6}
+];
+
+// Build a quick lookup map
+const LAPTOP_MAP = {};
+LAPTOPS.forEach(l => LAPTOP_MAP[l.id] = l);
+
+// ═══════════════════════════════════════════════════════
+//  WORKLOAD REQUIREMENTS
+//  { c: cpuMin, g: gpuMin, r: ramMin, os: 'any'|'win'|'mac' }
+// ═══════════════════════════════════════════════════════
+const WL_REQS = {
+  daily:     {c:25, g:10, r:8,  os:'any'},
+  stream:    {c:30, g:10, r:8,  os:'any'},
+  writing:   {c:30, g:10, r:8,  os:'any'},
+  casual2d:  {c:38, g:16, r:8,  os:'any'},
+  office:    {c:40, g:10, r:8,  os:'win'},
+  finance:   {c:50, g:10, r:16, os:'win'},
+  research:  {c:55, g:14, r:16, os:'any'},
+  remote:    {c:45, g:10, r:16, os:'win'},
+  erp:       {c:55, g:10, r:16, os:'win'},
+  design:    {c:60, g:38, r:16, os:'any'},
+  video:     {c:68, g:52, r:16, os:'any'},
+  music:     {c:58, g:14, r:16, os:'any'},
+  content:   {c:62, g:40, r:16, os:'any'},
+  render3d:  {c:72, g:62, r:32, os:'win'},
+  webdev:    {c:58, g:18, r:16, os:'any'},
+  datasci:   {c:62, g:24, r:16, os:'any'},
+  cyber:     {c:62, g:18, r:16, os:'win'},
+  ml:        {c:72, g:62, r:32, os:'any'},
+  gamedev:   {c:68, g:58, r:32, os:'win'},
+  cad:       {c:68, g:52, r:16, os:'win'},
+  arch:      {c:72, g:62, r:32, os:'win'},
+  science:   {c:72, g:48, r:32, os:'win'},
+  gis:       {c:62, g:36, r:16, os:'win'},
+  electrical:{c:62, g:32, r:16, os:'win'},
+  casual:    {c:48, g:42, r:16, os:'win'},
+  esports:   {c:62, g:58, r:16, os:'win'},
+  gaming:    {c:72, g:68, r:16, os:'win'},
+  vr:        {c:78, g:72, r:16, os:'win'},
+};
+
+const BUDGET_MAP = {
+  'No limit':    [0, 99999],
+  'Under $600':  [0, 600],
+  '$600–$1k':    [600, 1000],
+  '$1k–$1.5k':   [1000, 1500],
+  '$1.5k–$2.5k': [1500, 2500],
+  '$2.5k+':      [2500, 99999],
+};
+
+const SIZE_MAP = {
+  'Any Size': [0, 99],
+  'Compact':  [0, 14.0],
+  'Standard': [14.1, 16.5],
+  'Desktop':  [16.6, 99],
+};
+
+// ═══════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════
+let selectedWLs = new Set();
+let currentResults = [];
+let currentBestLaptop = null;
+
+// ═══════════════════════════════════════════════════════
+//  CORE FUNCTIONS
+// ═══════════════════════════════════════════════════════
+function showPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page' + n).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function toggleWL(el) {
+  const id = el.dataset.id;
+  el.classList.toggle('sel');
+  if (selectedWLs.has(id)) selectedWLs.delete(id);
+  else selectedWLs.add(id);
+  updateContinueBtn();
+}
+
+function updateContinueBtn() {
+  const count = selectedWLs.size;
+  const btn = document.getElementById('continueBtn');
+  if (!btn) return;
+  if (count === 0) {
+    btn.disabled = true;
+    btn.textContent = 'Select at least one workload';
+  } else {
+    btn.disabled = false;
+    btn.textContent = `Continue with ${count} workload${count > 1 ? 's' : ''} \u2192`;
+  }
+}
+
+const wlLabels = {
+  daily:'Daily browsing',stream:'Streaming',writing:'Writing & study',
+  casual2d:'Casual 2D games',office:'Office productivity',finance:'Finance',
+  research:'Research & analytics',remote:'Remote work & VPN',erp:'ERP systems',
+  design:'Photo & design',video:'Video editing',music:'Music production',
+  content:'Content creation',render3d:'VFX & 3D rendering',
+  webdev:'Web development',datasci:'Data science',cyber:'Cybersecurity',
+  ml:'Machine learning',gamedev:'Game development',
+  cad:'3D CAD / Modeling',arch:'Architecture & BIM',science:'Simulation',
+  gis:'GIS & mapping',electrical:'Electrical / EDA',
+  casual:'Casual gaming',esports:'Esports',gaming:'AAA Gaming',vr:'VR gaming'
+};
+
+function goToStep2() {
+  if (selectedWLs.size === 0) return;
+  showPage(3);
+}
+
+// ═══════════════════════════════════════════════════════
+//  MAJOR FAST PATH  (Hick's Law: reduces 34 choices to 1 click)
+// ═══════════════════════════════════════════════════════
+const MAJOR_PRESETS = {
+  engineering:  ['cad','science','electrical','gis','research','writing','office'],
+  nursing:      ['writing','research','remote','daily','stream','office'],
+  business:     ['office','finance','erp','research','remote','writing'],
+  cs:           ['webdev','datasci','cyber','ml','research','writing'],
+  design:       ['design','video','render3d','content','music'],
+  architecture: ['arch','cad','render3d','design','writing'],
+  humanities:   ['writing','research','daily','stream','casual2d'],
+  general:      ['daily','stream','writing','office'],
+};
+
+function applyMajor(key, btn) {
+  // Reset all workload cards
+  selectedWLs.clear();
+  document.querySelectorAll('.wcard.sel').forEach(c => c.classList.remove('sel'));
+
+  // Apply preset workloads
+  (MAJOR_PRESETS[key] || []).forEach(id => {
+    selectedWLs.add(id);
+    const card = document.querySelector('.wcard[data-id="' + id + '"]');
+    if (card) card.classList.add('sel');
+  });
+
+  // Highlight active button, clear others
+  document.querySelectorAll('.fp-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+
+  // Show reset button
+  const reset = document.getElementById('fpReset');
+  if (reset) reset.classList.add('show');
+
+  updateContinueBtn();
+
+  // Smooth-scroll to show the pre-selected workloads
+  const firstGroup = document.querySelector('.wl-group');
+  if (firstGroup) firstGroup.scrollIntoView({behavior: 'smooth', block: 'nearest'});
+}
+
+function resetMajor() {
+  // Clear all workload selections
+  selectedWLs.clear();
+  document.querySelectorAll('.wcard.sel').forEach(c => c.classList.remove('sel'));
+  document.querySelectorAll('.fp-btn').forEach(b => b.classList.remove('active'));
+  const reset = document.getElementById('fpReset');
+  if (reset) reset.classList.remove('show');
+  updateContinueBtn();
+}
+
+function selectPreset(el) {
+  el.closest('.preset-row').querySelectorAll('.preset').forEach(p => p.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+function selectSize(el) {
+  document.querySelectorAll('.size-card').forEach(c => c.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+// ═══════════════════════════════════════════════════════
+//  MATCHING ENGINE
+// ═══════════════════════════════════════════════════════
+function matchLaptops() {
+  const budgetEl = document.querySelector('#budgetPresets .preset.sel');
+  const budgetLabel = budgetEl ? budgetEl.textContent.trim() : 'No limit';
+  const [bMin, bMax] = BUDGET_MAP[budgetLabel] || [0, 99999];
+
+  const sizeEl = document.querySelector('#sizeCards .size-card.sel .s-title');
+  const sizeLabel = sizeEl ? sizeEl.textContent.trim() : 'Any Size';
+  const [scMin, scMax] = SIZE_MAP[sizeLabel] || [0, 99];
+
+  let reqCpu = 0, reqGpu = 0, reqRam = 0, needsWin = false;
+  selectedWLs.forEach(id => {
+    const r = WL_REQS[id]; if (!r) return;
+    reqCpu = Math.max(reqCpu, r.c);
+    reqGpu = Math.max(reqGpu, r.g);
+    reqRam = Math.max(reqRam, r.r);
+    if (r.os === 'win') needsWin = true;
+  });
+
+  const filtered = LAPTOPS.filter(l => {
+    if (l.price < bMin || l.price > bMax) return false;
+    if (l.sc < scMin || l.sc > scMax) return false;
+    if (l.cpuS < reqCpu) return false;
+    if (l.gpuS < reqGpu) return false;
+    if (l.ram < reqRam) return false;
+    if (needsWin && l.os === 'mac') return false;
+    return true;
+  });
+
+  const effectiveBudgetMax = bMax < 99999 ? bMax : 0;
+
+  const scored = filtered.map(l => {
+    const cpuOver = Math.min((l.cpuS - reqCpu) / 50, 1.0);
+    const gpuOver = Math.min((l.gpuS - reqGpu) / 50, 1.0);
+    const ramOver = l.ram >= reqRam * 2 ? 0.5 : 0;
+    const headroom = (cpuOver * 0.8 + gpuOver * 0.8 + ramOver * 0.4) / 2.0 * 2.0;
+    const bench = (l.cpuS + l.gpuS) / 200;
+    const budgetUsed = effectiveBudgetMax > 0 ? l.price / effectiveBudgetMax : 0.5;
+    const valueBonus = bench * (1 - Math.min(budgetUsed, 1) * 0.5);
+    const score = Math.min(7.0 + headroom + valueBonus, 10.0);
+    return { ...l, score: parseFloat(score.toFixed(1)) };
+  });
+
+  scored.sort((a, b) => b.score - a.score);
+  return scored.slice(0, 6);
+}
+
+function getCardWorkloads(laptop) {
+  return Object.keys(WL_REQS).filter(id => {
+    const r = WL_REQS[id];
+    if (laptop.cpuS < r.c || laptop.gpuS < r.g || laptop.ram < r.r) return false;
+    if (r.os === 'win' && laptop.os === 'mac') return false;
+    return true;
+  }).join(',');
+}
+
+function getWarning(l) {
+  const gpuHeavy = ['design','video','render3d','gaming','esports','vr','cad','arch','ml','gamedev','content'];
+  const ramHeavy = ['ml','arch','render3d','science','gamedev'];
+  if (l.gpuS < 40 && gpuHeavy.some(w => selectedWLs.has(w)))
+    return 'No dedicated GPU \u2014 GPU-intensive workloads will be slow or unsupported on this machine.';
+  if (l.ram < 32 && ramHeavy.some(w => selectedWLs.has(w)))
+    return `${l.ram}\u00a0GB RAM may limit this workload \u2014 consider a higher-spec option.`;
+  if (l.os === 'mac' && [...selectedWLs].some(w => WL_REQS[w]?.os === 'win'))
+    return 'macOS is incompatible with some of your selected workloads (Windows-only software).';
+  return null;
+}
+
+// ═══════════════════════════════════════════════════════
+//  RENDER CARDS
+// ═══════════════════════════════════════════════════════
+function renderCards(laptops) {
+  const grid = document.getElementById('recGrid');
+  if (!laptops.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:60px 20px;"><div style="font-size:28px;margin-bottom:12px;">⚠️</div><div style="font-size:16px;font-weight:700;color:var(--ink);margin-bottom:8px;">No laptops found for this combination</div><div style="font-size:13px;color:#555;line-height:1.6;max-width:380px;margin:8px auto 0;">No recommendations match your budget and workloads. Try a wider budget, Any Size screen, or fewer demanding workloads.</div></div>';
+    return;
+  }
+  grid.innerHTML = laptops.map((l, idx) => {
+    const isBest = idx === 0;
+    const stoDisplay = l.sto >= 1024 ? `${l.sto/1024}\u00a0TB` : `${l.sto}\u00a0GB`;
+    const battPct = Math.min(l.batt / 20 * 100, 100);
+    const osDisplay = l.os === 'mac' ? 'macOS' : 'Windows 11';
+    const warnMsg = getWarning(l);
+    const supportedWls = getCardWorkloads(l);
+    return `<div class="rec-card${isBest?' best':''}"
+      data-match="${l.score}" data-price="${l.price}"
+      data-battery="${l.batt}" data-value="${l.score}"
+      data-id="${l.id}" data-workloads="${supportedWls}">
+      <div class="rc-top">
+        <div class="rc-title-block">
+          <div class="rc-brand">${l.brand}</div>
+          <div class="rc-name">${l.model}</div>
+          <div class="rc-tagline">${l.cpu} &middot; ${l.gpu.replace('NVIDIA ','').replace('AMD ','').replace('Apple ','').replace(' Laptop','')}</div>
+        </div>
+        ${isBest?'<div class="best-badge">Best match</div>':''}
+      </div>
+      <div class="rc-hero-row">
+        <div class="value-score">${l.score}</div>
+        <div class="rc-hero-right">
+          <div class="rc-price">$${l.price.toLocaleString()} <span class="rc-price-note">starting</span></div>
+          <div class="batt-row">
+            <span class="batt-lbl">Battery</span>
+            <div class="batt-track"><div class="batt-fill" style="width:${battPct}%"></div></div>
+            <span class="batt-val">~${l.batt}h</span>
+          </div>
+        </div>
+      </div>
+      <div class="rc-specs-row">
+        <div class="rsc"><b>${l.cpu}</b></div>
+        <div class="rsc"><b>${l.ram}\u00a0GB</b> RAM</div>
+        <div class="rsc"><b>${stoDisplay}</b> SSD</div>
+        <div class="rsc"><b>${l.gpu.replace('NVIDIA ','').replace('AMD ','').replace('Apple ','').replace(' Laptop','')}</b></div>
+        <div class="rsc">${l.sc}" &middot; ${osDisplay}</div>
+      </div>
+      ${warnMsg?`<div class="compat-warn show"><span class="warn-icon">\u26a0</span><span class="warn-text">${warnMsg}</span></div>`:''}
+      <div class="rc-footer"><button class="btn-rc" onclick="openMarketplace('${l.id}')">See Where to Buy \u2192</button></div>
+    </div>`;
+  }).join('');
+  currentResults = laptops;
+  if (laptops.length) {
+    currentBestLaptop = laptops[0];
+    updateMktHero(laptops[0]);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  MARKETPLACE HERO & LINKS
+// ═══════════════════════════════════════════════════════
+function openMarketplace(id) {
+  const l = LAPTOP_MAP[id] || currentResults.find(r => r.id === id);
+  if (!l) return;
+  currentBestLaptop = l;
+  updateMktHero(l);
+  showPage(5);
+}
+
+function updateMktHero(l) {
+  if (!l) return;
+  const stoDisplay = l.sto >= 1024 ? `${l.sto/1024}TB` : `${l.sto}GB`;
+  const chips = [l.cpu, l.gpu.replace(' Laptop',''), `${l.ram}GB RAM`, `${stoDisplay} SSD`, `${l.sc}"`, `$${l.price.toLocaleString()}`]
+    .map(t => `<span class="mkt-chip">${t}</span>`).join('');
+  [5, 6, 7].forEach(pg => {
+    const page = document.getElementById('page' + pg);
+    if (!page) return;
+    const brand = page.querySelector('.mkt-hero-brand');
+    const name  = page.querySelector('.mkt-hero-name');
+    const specs = page.querySelector('.mkt-specs-row');
+    if (brand) brand.textContent = l.brand;
+    if (name)  name.textContent  = l.model;
+    if (specs) specs.innerHTML   = chips;
+  });
+  updateListingLinks(l);
+}
+
+function updateListingLinks(l) {
+  const q = encodeURIComponent(l.brand + ' ' + l.model);
+  const urls = {
+    p5: [
+      `https://www.amazon.com/s?k=${q}`,
+      `https://www.bestbuy.com/site/searchpage.jsp?st=${q}`,
+      `https://www.bhphotovideo.com/c/search?q=${q}`,
+      `https://www.newegg.com/p/pl?d=${q}`,
+    ],
+    p6: [
+      `https://www.amazon.com/s?k=${q}&rh=p_n_condition-type:16318190011`,
+      `https://www.bestbuy.com/site/searchpage.jsp?st=${q}&condition=Refurbished`,
+      `https://www.backmarket.com/en-us/search?q=${q}`,
+      `https://www.newegg.com/p/pl?d=${q}&N=4131`,
+    ],
+    p7: [
+      `https://www.ebay.com/sch/i.html?_nkw=${q}&LH_ItemCondition=3000`,
+      `https://swappa.com/buy/laptops?q=${q}`,
+      `https://www.facebook.com/marketplace/search/?query=${q}`,
+      `https://www.craigslist.org/search/sss?query=${q}`,
+    ],
+  };
+  ['p5','p6','p7'].forEach((key, pi) => {
+    const page = document.getElementById('page' + (pi + 5));
+    if (!page) return;
+    page.querySelectorAll('.listing-card').forEach((card, ci) => {
+      if (urls[key][ci]) card.href = urls[key][ci];
+    });
+  });
+}
+
+// ═══════════════════════════════════════════════════════
+//  SHOW RESULTS (called by Find My Laptop)
+// ═══════════════════════════════════════════════════════
+function showResults() {
+  const budgetEl = document.querySelector('#budgetPresets .preset.sel');
+  const budget = budgetEl ? budgetEl.textContent.trim() : 'No limit';
+  const sizeEl = document.querySelector('#sizeCards .size-card.sel .s-title');
+  const size = sizeEl ? sizeEl.textContent.trim() : 'Any Size';
+  const wlCount = selectedWLs.size;
+
+  const resSub = document.getElementById('resSub');
+  if (resSub) resSub.textContent = `${wlCount} workload${wlCount!==1?'s':''} selected \u00b7 budget: ${budget} \u00b7 screen: ${size}`;
+
+  const pillGroup = document.getElementById('wlPills');
+  if (pillGroup) {
+    const pills = [`<div class="rpill on" onclick="pickPill(this)"><div class="rdot"></div>All workloads</div>`];
+    selectedWLs.forEach(id => {
+      pills.push(`<div class="rpill" onclick="pickPill(this)"><div class="rdot"></div>${wlLabels[id]||id}</div>`);
+    });
+    pillGroup.innerHTML = pills.join('');
+  }
+
+  // ── OS incompatibility banner ──────────────────────────
+  const needsWin = [...selectedWLs].some(id => WL_REQS[id]?.os === 'win');
+  const banner = document.getElementById('osWarnBanner');
+  const bannerText = document.getElementById('osWarnText');
+  if (banner) {
+    if (needsWin) {
+      // Find specific software that requires Windows
+      const winWls = [...selectedWLs].filter(id => WL_REQS[id]?.os === 'win');
+      const winNames = winWls.map(id => wlLabels[id]).join(', ');
+      if (bannerText) bannerText.textContent = `"${winNames}" requires Windows-only software (such as Microsoft Office suite, ExamSoft, AutoCAD, or SAP). MacBooks cannot run these applications. This is one of the most common reasons students end up with an incompatible laptop — we've excluded all Macs from your results.`;
+      banner.classList.add('show');
+    } else {
+      banner.classList.remove('show');
+    }
+  }
+
+  const results = matchLaptops();
+  const countEl = document.querySelector('.res-count');
+  if (countEl) countEl.textContent = `${results.length} laptop${results.length!==1?'s':''} matched`;
+
+  // Reset sort to Best match
+  document.querySelectorAll('.sbtn').forEach(b => b.classList.remove('on'));
+  const bestBtn = document.querySelector('.sbtn');
+  if (bestBtn) bestBtn.classList.add('on');
+
+  // Reset pill empty state
+  const pe = document.getElementById('pillEmpty');
+  if (pe) pe.classList.remove('show');
+
+  renderCards(results);
+  showPage(4);
+}
+
+// ═══════════════════════════════════════════════════════
+//  SORT  (re-sorts currentResults, updates page 5 hero)
+// ═══════════════════════════════════════════════════════
+function pickSort(el) {
+  el.closest('.p4-sort-row').querySelectorAll('.sbtn').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  const label = el.textContent.trim();
+  let sorted = [...currentResults];
+  if      (label === 'Best match')      sorted.sort((a,b) => b.score - a.score);
+  else if (label === 'Price: low\u2013high') sorted.sort((a,b) => a.price - b.price);
+  else if (label === 'Price: high\u2013low') sorted.sort((a,b) => b.price - a.price);
+  else if (label === 'Battery life')    sorted.sort((a,b) => b.batt  - a.batt);
+  else if (label === 'Value')           sorted.sort((a,b) => b.score - a.score);
+
+  const grid = document.getElementById('recGrid');
+  grid.style.opacity = '0';
+  setTimeout(() => {
+    renderCards(sorted);
+    grid.style.opacity = '1';
+  }, 180);
+}
+
+// ═══════════════════════════════════════════════════════
+//  FILTER PILLS  (filters visible cards by workload)
+// ═══════════════════════════════════════════════════════
+function pickPill(el) {
+  el.closest('.rpill-group').querySelectorAll('.rpill').forEach(p => p.classList.remove('on'));
+  el.classList.add('on');
+  const label = el.textContent.trim();
+  const grid = document.getElementById('recGrid');
+  const cards = Array.from(grid.querySelectorAll('.rec-card'));
+  const pe = document.getElementById('pillEmpty');
+  const peTitle = document.getElementById('pillEmptyTitle');
+  const peSub = document.getElementById('pillEmptySub');
+
+  if (label === 'All workloads') {
+    cards.forEach(c => c.classList.remove('hidden'));
+    if (pe) pe.classList.remove('show');
+    return;
+  }
+
+  const wlId = Object.keys(wlLabels).find(k => wlLabels[k] === label);
+  cards.forEach(card => {
+    const supported = (card.dataset.workloads || '').split(',');
+    card.classList.toggle('hidden', !wlId || !supported.includes(wlId));
+  });
+
+  const visible = cards.filter(c => !c.classList.contains('hidden')).length;
+  if (pe) {
+    if (visible === 0) {
+      if (peTitle) peTitle.textContent = 'No results for "' + label + '"';
+      if (peSub) peSub.textContent = 'None of your matched laptops meet the minimum specs for "' + label + '" within your budget. Select "All workloads" to see all your results, or go back and widen your budget range.';
+      pe.classList.add('show');
+    } else {
+      pe.classList.remove('show');
+    }
+  }
+}
+</script>
+
+</body>
+</html>
